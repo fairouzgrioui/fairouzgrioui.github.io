@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script src="https://kit.fontawesome.com/aacbc35144.js" crossorigin="anonymous"></script>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="case-study.css">
+<link rel="stylesheet" href="../css/case-study.css">
 <style>
   /* ---------- Coarticulation page only ---------- */
 
@@ -57,9 +57,9 @@
 
 <header class="topbar">
   <nav class="wrap" aria-label="Main">
-    <a href="index.html#about">&larr; Home</a>
+    <a href="../index.html#about">&larr; Home</a>
     <div class="topbar__links">
-      <a href="portfolio-timeline.html">All projects &rarr;</a>
+      <a href="../portfolio-timeline.html">All projects &rarr;</a>
     </div>
   </nav>
 </header>
@@ -80,7 +80,7 @@
 
       <div>
         <div class="hero__logo hero__logo--sm">
-          <img src="resource/portfolio/bimanual/coarticulation_logo.jpg" alt="Two-handed rotation, scaling and translation gestures"/>
+          <img src="../resource/portfolio/bimanual/coarticulation_logo.jpg" alt="Two-handed rotation, scaling and translation gestures"/>
         </div>
         <p class="hero__sub">With practice, separate movements blend into one fluent motion.
           I designed a serious game to find out whether this also happens with two-handed multi-touch gestures.</p>
@@ -160,8 +160,8 @@
       <h2 id="h-context" class="section__title">Problem</h2>
       <p class="lede">We use both hands together all the time: typing on a phone or playing an instrument such as drums or a piano. With practice, sequences of movements change. Take the task of linking a set of ordered points: a novice draws <b>straight, segmented lines</b>, stopping at each point. An expert draws <b>curved, fluent lines</b>, and faster, because each movement already anticipates the next one.</p>
       <figure class="fig fig--md">
-        <img src="resource/portfolio/bimanual/line-novice.png" alt="An expert's fluent curve through five points, with overlapping segments" loading="lazy">
-        <img src="resource/portfolio/bimanual/line-expert.png" alt="An expert's fluent curve through five points, with overlapping segments" loading="lazy">
+        <img src="../resource/portfolio/bimanual/line-novice.png" alt="An expert's fluent curve through five points, with overlapping segments" loading="lazy">
+        <img src="../resource/portfolio/bimanual/line-expert.png" alt="An expert's fluent curve through five points, with overlapping segments" loading="lazy">
         <figcaption>Fig 1. Coarticulation evolution from the first trial (left) and after practice (right): adjacent movements overlap in space and time.</figcaption>
       </figure>
       <p class="lede lede--close">This spatio-temporal overlap of adjacent movements is called <strong>coarticulation</strong>. First described in speech production, it has since been studied in sign language, handwriting and music, and is considered a marker of <strong>expertise</strong>. In HCI, however, gesture recognition usually treats it as noise to remove, and it has rarely been studied for <strong>bimanual gesture sequences</strong>.</p>
@@ -221,14 +221,14 @@
             <h3>Common starting point</h3>
             <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
               <p style="width: 750px;">All sequences start from a common origin departure point marked by two stickers on the trackpad.</p>
-              <img style="height: 75px; margin: -41px 0px -40px 170px; border-radius: 7%; border: 1px solid #ccc;" src="resource/portfolio/bimanual/trackpad.png"/>
+              <img style="height: 75px; margin: -41px 0px -40px 170px; border-radius: 7%; border: 1px solid #ccc;" src="../resource/portfolio/bimanual/trackpad.png"/>
             </div>
           </div>
         </div>
       </div>
 
       <figure class="fig fig--md">
-        <img style="border: none; max-width: 930px;" src="resource/portfolio/bimanual/designs.png" alt="Grid of the eight game screens: two sequences for each of the four levels" loading="lazy">
+        <img style="border: none; max-width: 930px;" src="../resource/portfolio/bimanual/designs.png" alt="Grid of the eight game screens: two sequences for each of the four levels" loading="lazy">
         <figcaption>Fig 2. Experiment gesture sequences: two sequences for each of the four transformation combination levels (T: Translation, R: Rotation, S: Scale).</figcaption>
       </figure>
 
@@ -241,7 +241,7 @@
       <ul style="margin: 0px 0 0; padding-left: 20px; color: var(--text-body);">
         <li>Doubled the training session from 5 to 10 repetitions per gesture sequence.</li>
         <li>Made the targets reported as hard to reach more accessible.</li>
-        <li>Replaced a global 20-second timer (which participants ignored) with a <b>3-second timer</b> <img style="height: 25px;" src="resource/portfolio/bimanual/3-s-timer.png"/> on each target.
+        <li>Replaced a global 20-second timer (which participants ignored) with a <b>3-second timer</b> <img style="height: 25px;" src="../resource/portfolio/bimanual/3-s-timer.png"/> on each target.
           <br>This kept people moving fast and reduced noisy back-and-forth movements in the data.</li>
       </ul>
 
@@ -281,11 +281,11 @@
       </div>
       <div class="fig-grid">
         <figure class="fig">
-          <img style="max-width: 450px; margin-left: 112px;" src="resource/portfolio/bimanual/rst-gestures.png" alt="Illustrations of rotation, scaling and translation with two fingers" loading="lazy">
+          <img style="max-width: 450px; margin-left: 112px;" src="../resource/portfolio/bimanual/rst-gestures.png" alt="Illustrations of rotation, scaling and translation with two fingers" loading="lazy">
           <figcaption>Fig 3. The three basic bimanual gestures.</figcaption>
         </figure>
         <figure class="fig">
-          <img style="max-width: 450px; margin-right: 112px;" src="resource/portfolio/bimanual/serious-game.png" alt="Game object being matched to a sequence of targets" loading="lazy">
+          <img style="max-width: 450px; margin-right: 112px;" src="../resource/portfolio/bimanual/serious-game.png" alt="Game object being matched to a sequence of targets" loading="lazy">
           <figcaption>Fig 4. Matching the object to a sequence of targets.</figcaption>
         </figure>
       </div>
@@ -319,11 +319,11 @@
         The border is transparent and follows the same color code as the targets.</p>
       <div class="fig-grid">
         <figure style="margin-left: 200px; width: 443px;">
-          <img style="border-radius: 5%;" src="resource/portfolio/bimanual/game-states.png" alt="Target states and the rifle-sight object in the game scene" loading="lazy">
+          <img style="border-radius: 5%;" src="../resource/portfolio/bimanual/game-states.png" alt="Target states and the rifle-sight object in the game scene" loading="lazy">
           <figcaption>Fig 5. Top: reachable target, unreachable target, active target with timer and the manipulated object. Bottom: a player reaching the first target.</figcaption>
         </figure>
         <figure style="margin-left: 80px;">
-          <img style="height: 349px; border-radius: 5%;" src="resource/portfolio/bimanual/video.gif"/>
+          <img style="height: 349px; border-radius: 5%;" src="../resource/portfolio/bimanual/video.gif"/>
           <figcaption>Fig 6. A participant playing the game</figcaption>
         </figure>
       </div>
@@ -341,7 +341,7 @@
         As coarticulation grows, adjacent strokes overlap, we expect <b>fewer minima</b> with <b>higher values</b> as the object no longer comes to a full stop.</p>
 
       <figure class="fig fig--md">
-        <img style="border: none;" src="resource/portfolio/bimanual/velocity-example.png" alt="Velocity curves of trials 1, 16 and 30 for one participant, with local minima marked" loading="lazy">
+        <img style="border: none;" src="../resource/portfolio/bimanual/velocity-example.png" alt="Velocity curves of trials 1, 16 and 30 for one participant, with local minima marked" loading="lazy">
         <figcaption>Fig 7. One participant's object velocity in trials 1, 16 and 30 of the same sequence. <br>Trial 1 has 6 low minima; trials 16 and 30 are shorter, with only 3 higher minima.</figcaption>
       </figure>
     </div>
@@ -374,7 +374,7 @@
       <div class="fig-grid">
 
         <figure class="fig">
-          <img src="resource/portfolio/bimanual/tct-over-trials_.png" alt="Line charts: completion time decreasing over 30 trials for each level" loading="lazy">
+          <img src="../resource/portfolio/bimanual/tct-over-trials_.png" alt="Line charts: completion time decreasing over 30 trials for each level" loading="lazy">
           <figcaption>Fig 8. Completion time over the 30 trials, per level.</figcaption>
         </figure>
       </div>
@@ -417,7 +417,7 @@
     <div class="wrap">
       <div id="publications" class="pubs">
         <p class="eyebrow">Report</p>
-        <p><em>Understanding Articulation in Complex Gesture Sequences</em> [<a href="resource/portfolio/bimanual/HCI_Internship_Presentation.pdf">Master's thesis slides</a>]</p>
+        <p><em>Understanding Articulation in Complex Gesture Sequences</em> [<a href="../resource/portfolio/bimanual/HCI_Internship_Presentation.pdf">Master's thesis slides</a>]</p>
       </div>
     </div>
   </section>
@@ -426,8 +426,8 @@
 
 <footer class="next">
   <div class="wrap">
-    <a class="eyebrow" href="index.html">&larr; Home</a>
-    <a class="eyebrow" href="portfolio-timeline.html">All projects &rarr;</a>
+    <a class="eyebrow" href="../index.html">&larr; Home</a>
+    <a class="eyebrow" href="../portfolio-timeline.html">All projects &rarr;</a>
   </div>
 </footer>
 
