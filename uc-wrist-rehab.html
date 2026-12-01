@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Wrist Rehabilitation Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="https://kit.fontawesome.com/aacbc35144.js" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+
+<header class="topbar">
+  <nav class="wrap" aria-label="Main">
+    <a href="index.html#about">&larr; Home</a>
+    <div class="topbar__links">
+      <a href="portfolio-timeline.html">All projects &rarr;</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="tags">
+        <span class="tag tag--highlight">UX Research</span>
+        <span class="tag tag--highlight">Interaction Design</span>
+        <span class="tag">Digital health</span>
+        <span class="tag">Smartwatch</span>
+        <span class="tag">IMU</span>
+        <span class="tag">Smartphone</span>
+        <span class="tag">AR</span>
+      </div>
+
+      <h1 class="hero__title">Guiding Wrist Rehabilitation with a Smartwatch: Challenges and Opportunities</h1>
+
+      <div>
+        <div class="hero__logo">
+          <img src="resource/portfolio/wrist-rehab/flexion_vector_logo.jpg"/>
+        </div>
+        <p class="hero__sub">A smartwatch can track and display real-time feedback for at-home wrist exercises. However, when the screen turns away, where should the feedback go? </p>
+      </div>
+
+      <dl class="facts">
+        <div><dt>My role</dt><dd>Lead researcher <br> &amp; designer</dd></div>
+        <div><dt>Timeline</dt><dd>[2022–2023] <br> [2025–2026]</dd></div>
+        <div><dt>Methods</dt><dd>pilot studies, quantitative &amp; qualitative evaluation</dd></div>
+        <div><dt>Platforms</dt><dd>WearOS smartwatch, smartphone, HoloLens 2</dd></div>
+        <div><dt>Published</dt><dd>EuroVis 2024 poster <br> ACM SUI 2026 poster</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--glance" aria-labelledby="glance">
+    <div class="wrap">
+      <h2 id="glance" class="section__kicker">At a glance</h2>
+      <div class="rq-groups">
+
+        <div class="rq">
+          <p class="rq__question">How to assist with wrist rehabilitation at home?</p>
+          <p class="rq__head">RQ1</p>
+          <div class="cards">
+            <div class="card">
+              <p class="eyebrow">Problem 1</p>
+              <p class="card__title">Guide Range Of Motion Exercises @home</p>
+              <p>Patients in wrist rehabilitation often need to perform Range Of Motion (ROM) exercises at home without assistance or objective feedback.</p>
+            </div>
+            <div class="card card--dark">
+              <p class="eyebrow">→ Solution 1</p>
+              <p class="card__title">Track and Display the Data on a Smartwatch</p>
+              <p>A smartwatch is used: Its motion sensors measure the wrist angle and immediately provide feedback on the progress.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rq">
+          <p class="rq__question">How to overcome the screen occlusion problem?</p>
+          <p class="rq__head">RQ2</p>
+          <div class="cards">
+            <div class="card">
+              <p class="eyebrow">Problem 2</p>
+              <p class="card__title">The smartwatch screen turns away</p>
+              <p>For certain ROM exercises (pronation and flexion) the smartwatch display can be partially or completely hidden when rotated.</p>
+
+            </div>
+            <div class="card card--dark">
+              <p class="eyebrow">→ Solution 2</p>
+              <p class="card__title">Secondary displays and placements</p>
+              <p>The visual feedback is mirrored on a second display: a smartphone in front of the user, or AR anchored to the wrist or fixed in the room.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <a href="#context">01 Problem</a>
+        <a href="#research">02 Research</a>
+
+        <a href="#design">03 Implementation & Design</a>
+        <a href="#outcome">04 Outcome</a>
+        <a href="#reflection">05 Takeaways</a>
+      </nav>
+    </div>
+  </section>
+
+  <section id="context" class="section" aria-labelledby="h-context">
+    <div class="wrap">
+      <p class="section__num">01</p>
+      <h2 id="h-context" class="section__title">Problem</h2>
+      <p class="lede">After a wrist injury or surgery, most rehabilitation happens at home. Patients repeat prescribed <strong>Range Of Motion (ROM)</strong> exercises without a therapist watching and without a measuring tool such as a <a href="https://en.wikipedia.org/wiki/Goniometer#Rehabilitative_therapy">goniometer</a>, so they can't tell how far they actually moved or whether they reached their target.</p>
+      <div class="cards cards--wide">
+        <div class="card">
+          <p class="eyebrow">Question 1</p>
+          <p class="card__title">Which everyday device can measure and guide the exercise at home?</p>
+          <p>A <strong>smartwatch</strong>: it is already on the wrist, and its motion sensors can measure the joint angle. <br><strong>--> The catch:</strong> as soon as the wrist rotates, the watch face turns away from the eyes, at the moment the feedback is needed.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Question 2</p>
+          <p class="card__title">How can the feedback stay visible while the wrist moves?</p>
+          <p>A <strong>second display</strong>, that is also available at home, such as a <strong>smartphone</strong> placed in front of the user, or an <strong>AR headset</strong> (HoloLens 2) that shows the data <b>in-situ</b>: around the wrist or in <b>heads-up</b> view: in front of the patient.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="research" class="section section--band" aria-labelledby="h-research">
+    <div class="wrap">
+      <p class="section__num">02</p>
+      <h2 id="h-research" class="section__title">Research approach</h2>
+      <p class="lede">We worked iteratively over two pilot studies with healthy participants performing wrist Range Of Motion (ROM) exercises (five repetitions per exercise), to check usability and workload before any clinical testing.</p>
+      <div class="oneimgframe">
+        <img src="resource/portfolio/wrist-rehab/ROM.jpg">
+        <figcaption>Range Of Motion (ROM) exercises</figcaption>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th scope="col">Study</th><th scope="col">Participants</th><th scope="col">Conditions</th><th scope="col">Measures</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Pilot 1 (lab)</td><td>10 healthy adults</td><td><b>standalone smartwatch</b> vs. <b>smartwatch + mirrored visualizations on smartphone</b></td><td>SUS, NASA-TLX, preference and qualitative feedback</td></tr>
+            <tr><td>Pilot 2 (lab)</td><td>12 healthy adults</td><td><b>standalone smartwatch</b> vs. <b>smartwatch + situated</b> vs. <b>heads-up AR visualizations</b></td><td>SUS, NASA-TLX, preference and qualitative feedback</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="design" class="section section--band" aria-labelledby="h-design">
+    <div class="wrap">
+      <p class="section__num">03</p>
+      <h2 id="h-design" class="section__title">Implementation: One smartwatch and four display alternatives</h2>
+
+      <p class="largeyebrow">Implementation</p>
+      <p>In addition to measuring the wrist rotation angle with its embedded inertial measurement unit (IMU), the smartwatch shows real-time and historical visualizations at the same time, so that performance can also be analyzed after the session.</p>
+
+      <div class="round-wrap">
+        <div class="col" style="background-color: #d3deee; padding: 10px 15px 0px 10px;">
+          <div class="hug hug-left"></div>
+          <p>On the left side of the screen, two combined charts summarize the session history, one for each direction of rotation (in <span style="color: #3478d4;">blue</span> and <span style="color: #ad800e;">yellow</span>). In each chart, the bars show the ROM reached in each repetition (the figure shows five repetitions per direction). The overlaid line plots show the angular velocity of the back-and-forth movements (in <span style="color: #1E8A3C;">green</span> and <span style="color: #B53CCB;">pink</span>).</p>
+        </div>
+
+        <div class="col" style="background-color: #eedeb8; padding: 10px 10px 0px 15px;">
+          <div class="hug hug-right"></div>
+          <p>On the right side, a radial gauge split into two halves shows, with a <span style="color: #D26569;">red</span> progress bar, the current wrist angle in both directions (in <span style="color: #3478d4;">blue</span> and <span style="color: #ad800e;">yellow</span>) of each rotation axis (<i>x-</i>, <i>y-</i>, and <i>z-axis</i>). The two halves meet at (0°) corresponding to the initial posture angle. When the user reaches the maximum range of motion (ROM), the smartwatch gives vibrotactile feedback.</p>
+        </div>
+
+        <img style="padding: 5px 0px; border: 2px solid #a6a3c9; border-radius: 50%;" class="center-img" src="resource/portfolio/wrist-rehab/sw-rehab-vector.png"
+            alt="Smartwatch app showing range-of-motion bar chart and radial wrist-angle gauge" loading="lazy">
+      </div>
+
+      <p>For the four conditions, the smartwatch always does the sensing. What changes is where the feedback appears:</p>
+      <div class="hero-gallery">
+        <figure>
+          <img src="resource/portfolio/wrist-rehab/SW-alone.png" alt="Participant exercising with feedback on the smartwatch only">
+          <figcaption>1-Standalone Smartwatch</figcaption>
+        </figure>
+        <figure>
+          <img src="resource/portfolio/wrist-rehab/mirror-smartphone.jpg" alt="Smartphone in front of the participant mirroring the smartwatch visualization">
+          <figcaption>2-Smartwatch + Mirrored visualizations on smartphone</figcaption>
+        </figure>
+        <figure>
+          <img src="resource/portfolio/wrist-rehab/Situated-AR.jpg" alt="Situated AR visualization next to the participant's wrist">
+          <figcaption>3-Smartwatch + Situated AR visualizations</figcaption>
+        </figure>
+        <figure>
+          <img src="resource/portfolio/wrist-rehab/Head-up-AR.jpg" alt="Heads-up AR visualization fixed in the room in front of the participant">
+          <figcaption>4-Smartwatch + Heads-up AR visualizations</figcaption>
+        </figure>
+      </div>
+      <p class="bulletpoint">1-<strong class="dark">Smartwatch.</strong> The visualizations are shown on the same smartwatch tracking the wrist rotation and worn by the user.</p>
+      <p class="bulletpoint">2-<strong class="dark">Smartphone.</strong> A smartphone placed in front of the user mirrors the smartwatch visualizations in real time.</p>
+      <p class="bulletpoint">3-<strong class="dark">HoloLens 2: Situated AR.</strong> The visualizations are attached to the wrist, so the data always sits next to the referent (wrist).</p>
+      <p class="bulletpoint">4-<strong class="dark">HoloLens 2: Heads-up AR.</strong> The visualizations are fixed in the room, facing the user, so they stay stable while the wrist and head move.</p>
+
+      <br>
+      <p class="largeyebrow">Design Principles</p>
+      <div class="callout">
+        <div>
+
+          <ul>
+            <li><b>Glanceable and co-located feedback:</b> real-time and historical visualizations are shown side by side, so users can check their performance at a glance and reflect on it during the exercise session.</li>
+            <li><b>Consistency across displays:</b> every display presents the same visualizations. Only the layout changes slightly to suit the characteristics of each device.</li>
+            <li><b>Consistent color coding:</b> each movement direction keeps the same color throughout the interface, which links related information between the charts and the gauge.</li>
+            <li><b>Accessible color palette:</b> the colors were chosen to remain distinguishable for people with common forms of color blindness.</li>
+            <li><b>Multimodal feedback:</b> haptic cues complement the visual feedback and signal key ROM thresholds, such as reaching the maximum.</li>
+
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="outcome" class="section" aria-labelledby="h-outcome">
+    <div class="wrap">
+      <p class="section__num">04</p>
+      <h2 id="h-outcome" class="section__title section__title--spaced">Outcome</h2>
+      <div class="stats">
+        <div class="stat">
+          <p class="stat__title"><i class="fa-regular fa-clock"></i>Standalone Smartwatch</p>
+          <p class="stat__score">SUS Score: Good to Excellent</p>
+          <p class="stat__desc">Scored higher on usability for being more <b class="hl">enjoyable</b>, <b class="hl">practical</b>, and equally <b class="hl">suitable for home use</b> as AR.</p>
+        </div>
+        <div class="stat">
+          <p class="stat__title"><i class="fa-regular fa-clock"></i> + <i class="fa-solid fa-mobile-screen"></i> Smartphone</p>
+          <p class="stat__score">SUS Score: OK</p>
+          <p class="stat__desc">The mirrored display was more <b class="hl">helpful</b> and overall <b class="hl">preferred</b> for exercising <b class="hl">at home</b> than the smartwatch alone.</p>
+        </div>
+        <div class="stat">
+          <p class="stat__title"><i class="fa-regular fa-clock"></i> + <i class="fa-solid fa-vr-cardboard"></i> AR</p>
+          <p class="stat__score">SUS Score: Excellent</p>
+          <p class="stat__desc">AR visualizations (esp. Heads-up) were overall <b class="hl">preferred</b> for their <b class="hl">helpfulness</b>, <b class="hl">practicality</b>, and for being <b class="hl">enjoyable</b>.</p>
+        </div>
+      </div>
+      <p class="body-note">--> The <b>Task Load</b>, both physically and mentally was in general low (<=2.5 and <=5.5/20, respectively) and the performance was always high (between 18 and 19/20) for all conditions. The difference between the conditions was minimal; with the <b>Heads-up</b> AR condition ranking first and the <b>Situated</b> AR condition last. The problems with the latter condition mainly came from the restricted field of view of the HoloLens, combined with the low placement of the AR overlay.</p>
+    </div>
+  </section>
+
+  <section id="reflection" class="section section--tight-top" aria-labelledby="h-reflection">
+    <div class="wrap">
+      <p class="section__num">05</p>
+      <h2 id="h-reflection" class="section__title">Takeaways</h2>
+      <div>
+
+        <p><b>--></b> The <i class="fa-regular fa-clock"></i> <b>smartwatch</b> minimalism and standalone setting retains value for practical home-use scenarios.</p>
+        <p><b>--></b> Secondary displays with fixed placement, such as a <i class="fa-solid fa-mobile-screen"></i> <b>smartphone</b> or <i class="fa-solid fa-vr-cardboard"></i> <b>heads-up</b> AR visualizations can be helpful to overcome the occasional screen occlusion problem and improve the overall user experience.</p>
+        <p><b>--></b> The visibility and perceptual stability of the visualizations with the <i class="fa-solid fa-vr-cardboard"></i> <b>situated</b> AR visualizations (anchored to the body) can be improved by using different HMDs with wider field of view and by exploring more comfortable placement of the AR visualizations.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="references" aria-labelledby="h-references">
+    <div class="wrap">
+      <div id="publications" class="pubs">
+        <p class="eyebrow">Publications</p>
+        <p>F. Grioui, P. Antoniadis, X. Yu, T. Blascheck. <em>Personal Mobile Devices to Assist with Wrist Rehabilitation at Home.</em> EuroVis 2024 Posters. <a href="https://diglib.eg.org/items/20d19dd8-3313-49ff-911f-71cb25bdca63">DOI</a></p>
+        <p>F. Grioui, D. Gawande, C. Quijano-Chavez, T. Blascheck. <em>User-Centric and World-Centric Augmented Reality Visualization to Guide Wrist Rehabilitation Exercises.</em> ACM SUI 2026. <a href="https://doi.org/10.1145/3822518.3839313">DOI</a></p>
+        <p>Supplemental material: <a href="https://osf.io/fbrwq/overview?view_only=317aeafc142646cda1838e46b255e168">[OSF link]</a> | <a href="https://diglib.eg.org/server/api/core/bitstreams/74c65264-5adf-4fdc-8a48-5d2d93b19c42/content">Poster-2024</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="next">
+  <div class="wrap">
+
+    <a class="eyebrow" href="index.html">&larr; Home</a>
+    <a class="eyebrow" href="portfolio-timeline.html">All projects &rarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>

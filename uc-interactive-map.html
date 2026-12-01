@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — A Family-Aware Locator Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="https://kit.fontawesome.com/aacbc35144.js" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case-study.css">
+<style>
+  /* ---------- Family locator page only ---------- */
+
+  /* Numbered process steps */
+  .step { margin-top: 34px; }
+  .step:first-of-type { margin-top: 10px; }
+  .step__title { font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.3; margin-bottom: 8px; }
+  .step__title span { font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: var(--accent); margin-right: 8px; }
+  .step > p { color: var(--text-body); }
+
+  /* Personas */
+  .personas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
+  .persona { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  .persona__avatar { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); color: #FFFFFF; margin-bottom: 10px; }
+  .persona__name { font-weight: 600; }
+  .persona__role { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--text-label); margin-bottom: 8px; }
+  .persona p:last-child { font-size: 15px; color: var(--text-body); }
+
+  /* Scenario / revision lists */
+  .numbered { margin: 16px 0; border-top: 1px solid var(--line-strong); }
+  .numbered__item { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line-strong); }
+  .numbered__mark { font-family: var(--font-mono); font-size: 14px; color: var(--accent); padding-top: 2px; }
+  .numbered__item h3 { font-family: var(--font-body); font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+  .numbered__item p { font-size: 15px; color: var(--text-body); }
+
+  /* Figures */
+  .fig { margin: 18px 0 8px; text-align: center; }
+  .fig img, .fig video { max-width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); display: inline-block; }
+  .fig--md img { max-width: 560px; }
+  .fig--row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .fig--row img { width: 200px; }
+  .fig figcaption, .fig-caption { margin-top: 8px; font-size: 14px; color: var(--text-muted); text-align: center; }
+
+  /* Interaction metaphor cards */
+  .metaphors { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 20px; }
+  .metaphor { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .metaphor__head { display: flex; gap: 16px; align-items: center; }
+  .metaphor__head img { width: 120px; height: 90px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); flex-shrink: 0; }
+  .metaphor__title { font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.25; }
+  .metaphor dl { display: grid; grid-template-columns: 120px 1fr; gap: 4px 10px; font-size: 15px; }
+  .metaphor dt { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--text-label); padding-top: 3px; }
+  .metaphor ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .metaphor li { font-size: 15px; color: var(--text-body); padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .metaphor li:last-child { border-bottom: none; }
+
+  /* Inspiration side-by-side */
+  .inspo { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 36px; }
+  .inspo img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); }
+  @media (max-width: 760px) { .inspo { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <nav class="wrap" aria-label="Main">
+    <a href="index.html#about">&larr; Home</a>
+    <div class="topbar__links">
+      <a href="portfolio-timeline.html">All projects &rarr;</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="tags">
+        <span class="tag tag--highlight">UX Research</span>
+        <span class="tag tag--highlight">Interaction Design</span>
+        <span class="tag">Mobile app</span>
+        <span class="tag">Location sharing</span>
+        <span class="tag">Privacy</span>
+      </div>
+
+      <h1 class="hero__title">Reification of a Sense of Presence: A Family-Aware Locator</h1>
+
+      <div>
+        <div class="hero__logo">
+          <img src="resource/portfolio/map/Summary-map.png" alt="Sketch of the family locator map"/>
+        </div>
+        <p class="hero__sub">Families want to know their loved ones are safe and to meet up easily. How can a map app share location within a close group, so that it feels like care rather than surveillance?</p>
+      </div>
+
+      <dl class="facts">
+        <div><dt>My role</dt><dd>UX researcher <br> &amp; designer</dd></div>
+        <div><dt>Team</dt><dd>4 Master's students</dd></div>
+        <div><dt>Timeline</dt><dd>December 2018</dd></div>
+        <div><dt>Methods</dt><dd>interviews, personas, storyboards, prototyping</dd></div>
+        <div><dt>Course</dt><dd>HCI Bootcamp, Université Paris-Saclay</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--glance" aria-labelledby="glance">
+    <div class="wrap">
+      <h2 id="glance" class="section__kicker">At a glance</h2>
+      <div class="rq-groups glance-pso">
+
+        <div class="rq">
+
+          <div class="cards" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            <div class="card">
+              <p class="eyebrow">Goal</p>
+              <p class="card__title">HCI design bootcamp: Map app</p>
+              <p>The goal is to design a novel map app following three rules 1) observe users and design from their perspective,
+                2) focus on interaction not just the interface, and 3) work effectively in groups.</p>
+            </div>
+
+            <div class="card card--dark">
+              <p class="eyebrow">→ Outcome</p>
+              <p class="card__title">Reify the sense of presence without intrusion</p>
+              <p>--> Generate a first concept, inspired by the Weasley clock, for abstract location sharing between family members.</p>
+              <p>--> Design walkthrough: Improve privacy by enabling temporary links and live position tracking using metaphorical interactions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <a href="#context">01 Problem</a>
+        <a href="#research">02 Research</a>
+        <a href="#design">03 Design</a>
+        <a href="#outcome">04 Outcome</a>
+        <a href="#reflection">05 Takeaways</a>
+      </nav>
+    </div>
+  </section>
+
+  <section id="context" class="section" aria-labelledby="h-context">
+    <div class="wrap">
+      <p class="section__num">01</p>
+      <h2 id="h-context" class="section__title">Problem</h2>
+      <p class="lede">We ran individual, story-based interviews with map app users, moving from a concrete memory to a broader reflection. Each interview opened with a specific anchor: <em>"When was the last time you used a map app?"</em>, asking what the experience was like and whether the app helped them reach their goal. From there, we broadened to general questions such as <em>"What features are missing from the map app you use?"</em> and <em>"How would that feature change your experience?"</em></p>
+      <p class="lede lede--close">Comparing the interviews for recurring topics, one problem stood out: existing map apps offer no way to customize or personalize location sharing within a private, close-knit group. This gap covered two distinct needs:</p>
+      <div class="cards cards--wide">
+        <div class="card">
+          <p class="eyebrow">Need 1</p>
+          <p class="card__title">Safety and oversight</p>
+          <p>Knowing that the people and pets in someone's care are accounted for, with real-time location and a sense of control.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Need 2</p>
+          <p class="card__title">Coordination</p>
+          <p>Helping family or close friends actually reach a shared destination, not just passively see where everyone is.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research" class="section section--band" aria-labelledby="h-research">
+    <div class="wrap">
+      <p class="section__num">02</p>
+      <h2 id="h-research" class="section__title">Research Approach</h2>
+      <p class="lede">The course followed a <strong>generative and iterative design process</strong> with three rules: think from users' perspective, focus on interaction, and keep a fast and active design process (i.e., avoid analysis paralysis). In practice, we had three days to sketch, prototype and validate a first concept, followed by a round of critique and rebuild before the final design.</p>
+
+      <div class="step">
+        <p class="step__title">Personas built around one family</p>
+        <p>We grounded the problem in three personas from the same family, each with different needs and living situations.</p>
+        <div class="personas">
+          <div class="persona">
+            <div class="persona__avatar" style="background:#cb7682;">A</div>
+            <p class="persona__name">Anna, sister, 32</p>
+            <p class="persona__role">HOMEMAKER · PARIS</p>
+            <p>Moved recently to a new apartment and lives with her daughter Emma. Wants quick reassurance that Emma got home from school safely, without hovering.</p>
+          </div>
+          <div class="persona">
+            <div class="persona__avatar" style="background:#8bb33a;">B</div>
+            <p class="persona__name">Bob, brother, 27</p>
+            <p class="persona__role">ENGINEER · PARIS</p>
+            <p>Lives with his dog Rex. Keeps in touch with family casually, mostly to coordinate meetups rather than for safety.</p>
+          </div>
+          <div class="persona">
+            <div class="persona__avatar" style="background:#779fbc;">C</div>
+            <p class="persona__name">Chris, father, 60</p>
+            <p class="persona__role">RETIRED · ORLÉANS</p>
+            <p>Retired and living alone, in a different city from his children. The extreme persona: the least familiar with technology.</p>
+          </div>
+        </div>
+        <figure class="fig fig--md">
+          <img src="resource/portfolio/map/persona.avif" alt="Persona sheet for Anna, Bob and Chris" loading="lazy">
+          <figcaption>Fig. 1 Three personas spanning different family roles and living situations.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <p class="step__title">Design scenarios</p>
+        <p>We sketched concrete scenarios for these personas, to test whether a concept held up in specific situations rather than in the abstract.</p>
+        <div class="numbered">
+          <div class="numbered__item">
+            <span class="numbered__mark">S1</span>
+            <div>
+              <h3>Planning a family gathering</h3>
+              <p>Anna creates a "Family Christmas" group and shares her location with everyone invited, so the group can coordinate arrivals without a long group chat.</p>
+            </div>
+          </div>
+          <div class="numbered__item">
+            <span class="numbered__mark">S2</span>
+            <div>
+              <h3>A temporary, cross-group link</h3>
+              <p>Bob needs help finding his dog, so he creates a temporary link that merges two groups (or adds an outside person) for the duration of the search, then lets it expire.</p>
+            </div>
+          </div>
+          <div class="numbered__item">
+            <span class="numbered__mark">S3</span>
+            <div>
+              <h3>Watching a child's way home</h3>
+              <p>Anna follows Emma's regular walk home from school within a defined safe zone and expected path, so a deviation stands out without Anna watching constantly.</p>
+            </div>
+          </div>
+        </div>
+        <figure class="fig">
+          <div class="fig--row">
+            <img src="resource/portfolio/map/storyboard-1.avif" alt="Storyboard: creating a group for a planned event" loading="lazy">
+            <img src="resource/portfolio/map/storyboard-2.avif" alt="Storyboard: temporary group link to find a lost dog" loading="lazy">
+            <img src="resource/portfolio/map/storyboard-3.avif" alt="Storyboard: tracking a child within a safe zone" loading="lazy">
+            <img src="resource/portfolio/map/storyboard-5.avif" alt="Storyboard: additional scenario sketch" loading="lazy">
+          </div>
+          <figcaption>Fig. 2 Storyboards of the scenarios: a group for a planned event, a temporary link to find a lost dog, and a child's location within a safe zone.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="design" class="section section--band" aria-labelledby="h-design">
+    <div class="wrap">
+      <p class="section__num">03</p>
+      <h2 id="h-design" class="section__title">Design: From a Family Clock to Privacy-aware Groups</h2>
+
+      <p class="largeyebrow">Prototype #1: The family clock</p>
+      <div class="inspo" style="margin-top:10px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 2fr); align-items: flex-start; text-align: justify;">
+        <div>
+          <p>Our first concept came straight from the interviews: a family clock showing each member location (home, at work, out) at a given time of day, readable in a glance.</p>
+          <figure class="fig fig--md" style="margin: 10px 0px;">
+            <img style="max-width: 265px;" src="resource/portfolio/map/summary-pic.jfif" alt="Sketch of the first concept: four location-sharing groups, with the family group shown as a clock" loading="lazy">
+            <figcaption>Fig. 3 Initial concept: four location-sharing groups, with the family group shown as a clock of members' locations.</figcaption>
+          </figure>
+        </div>
+
+        <div style="max-width: 500px; border-left: 1px solid #ccc; padding-left: 15px;">
+          <div>
+            <p class="eyebrow">Inspiration</p>
+            <p>During brainstorming, we looked for existing objects that already solved a version of our problem: showing several people's status at a glance.
+              The reference that stuck was a fictional clock, inspired by <b>the <i>Weasley</i> clock</b>, whose hands don't tell the time, but point to where each family member is: Home, School, Work, Lost.
+              That "one glance, nothing to interpret" quality is what prototype #1 was built to preserve.</p>
+          </div>
+          <img style="max-width: 410px;" src="resource/portfolio/map/Weasley_clock.webp" alt="Family clock with hands pointing to each member's location" loading="lazy">
+        </div>
+      </div>
+
+      <br>
+      <p class="largeyebrow">Breakdown analysis → Prototype #2</p>
+      <p>A breakdown analysis and design walkthrough of prototype #1 against the three scenarios surfaced the same issue from every angle: an "always-on" family map read as surveillance rather than reassurance. This led to three privacy-driven revisions:</p>
+      <div class="numbered">
+        <div class="numbered__item">
+          <span class="numbered__mark">01</span>
+          <div>
+            <h3>Smaller groups, linked temporarily</h3>
+            <p>One large family group became several smaller ones connected by temporary links. This directly supports scenario S2 (Bob's lost dog) without giving occasional contacts full family visibility by default.</p>
+          </div>
+        </div>
+        <div class="numbered__item">
+          <span class="numbered__mark">02</span>
+          <div>
+            <h3>Live tracking only for passive users</h3>
+            <p>Real-time position tracking is limited to "passive" users, such as a child. Everyone else appears as a static safety zone around a location, not a moving dot.</p>
+          </div>
+        </div>
+        <div class="numbered__item">
+          <span class="numbered__mark">03</span>
+          <div>
+            <h3>A color per person</h3>
+            <p>Each person in a group has their own color, so who is where is readable at a glance, without tapping into details and without any input from passive users.</p>
+          </div>
+        </div>
+      </div>
+
+      <br>
+      <p class="largeyebrow">Interaction metaphors</p>
+      <p>We chose two physical metaphors, one for managing group membership and one for editing routes and zones on the map, so a fairly technical data model could be handled through gestures rather than settings menus.</p>
+      <div class="metaphors">
+        <div class="metaphor">
+          <div class="metaphor__head">
+            <img src="resource/portfolio/map/molecule.avif" alt="Molecule model" loading="lazy">
+            <p class="metaphor__title">Groups as molecules</p>
+          </div>
+          <dl>
+            <dt>USERS</dt><dd>Atoms</dd>
+            <dt>GROUPS</dt><dd>Molecules</dd>
+            <dt>CONNECTIONS</dt><dd>Chemical bonds</dd>
+          </dl>
+          <ul>
+            <li><b>Add a user to a group:</b> drag an atom onto a molecule.</li>
+            <li><b>Remove a user from a group:</b> drag an atom out of a molecule.</li>
+            <li><b>Add or break a connection:</b> drag to create or break a bond.</li>
+          </ul>
+        </div>
+        <div class="metaphor">
+          <div class="metaphor__head">
+            <img src="resource/portfolio/map/elastic2.jpg" alt="Elastic ropes" loading="lazy">
+            <p class="metaphor__title">Routes as elastic ropes</p>
+          </div>
+          <dl>
+            <dt>ROUTES</dt><dd>Elastic ropes</dd>
+            <dt>AREAS</dt><dd>Rubber bands</dd>
+            <dt>ATTRIBUTES</dt><dd>Stretchable, cuttable, stickable, bendable</dd>
+          </dl>
+          <ul>
+            <li><b>Add a location to a route:</b> wrap the rope around a nail.</li>
+            <li><b>Split a route in two:</b> a crossing gesture, like a scissor cut.</li>
+            <li><b>Join two routes:</b> drag the end of one route onto another.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="outcome" class="section" aria-labelledby="h-outcome">
+    <div class="wrap">
+      <p class="section__num">04</p>
+      <h2 id="h-outcome" class="section__title section__title--spaced">Outcome</h2>
+      <div class="stats">
+        <div class="stat">
+          <p class="stat__title"><i class="fa-solid fa-people-group"></i> Smaller groups</p>
+          <p class="stat__score">Scenarios S1, S2</p>
+          <p class="stat__desc">Temporary links give <b class="hl">just enough</b> visibility for a shared goal, then expire.</p>
+        </div>
+        <div class="stat">
+          <p class="stat__title"><i class="fa-solid fa-shield-heart"></i> Safety zones</p>
+          <p class="stat__score">Scenario S3</p>
+          <p class="stat__desc">Live tracking only where it's needed; everyone else is shown as a <b class="hl">static zone</b>.</p>
+        </div>
+        <div class="stat">
+          <p class="stat__title"><i class="fa-solid fa-hand-pointer"></i> Gestures</p>
+          <p class="stat__score">All scenarios</p>
+          <p class="stat__desc">Molecules and elastic ropes replace <b class="hl">settings menus</b> with direct manipulation.</p>
+        </div>
+      </div>
+      <p class="body-note">--> We built a second, <b>video prototype</b> that demonstrates the final features across all three scenarios.</p>
+      <figure class="fig">
+        <video width="620" controls preload="metadata">
+          <source src="resource/portfolio/map/Interactive Map Video PROTO.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <figcaption>Video prototype of the family-aware locator.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="reflection" class="section section--tight-top" aria-labelledby="h-reflection">
+    <div class="wrap">
+      <p class="section__num">05</p>
+      <h2 id="h-reflection" class="section__title">Takeaways</h2>
+      <div>
+        <p><b>--></b> Privacy wasn't a constraint we designed around from the start: the course's mandatory redesign cycle made us confront it. Prototype #1 answered the interview requests literally (see everyone, all the time), and only the breakdown analysis revealed how uncomfortable that felt in practice.</p>
+        <p><b>--></b> Each fix in prototype #2 (smaller groups, passive-only tracking, color-coding) traded a bit of the original concept's simplicity for something that felt like <b>being cared for rather than watched</b>.</p>
+        <p><b>--></b> Physical metaphors did more work than expected: framing group edits as chemistry and route edits as rope handling made a technical data model (nested groups, shared links, geofenced zones) explainable without a single settings menu.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="next">
+  <div class="wrap">
+    <a class="eyebrow" href="index.html">&larr; Home</a>
+    <a class="eyebrow" href="portfolio-timeline.html">All projects &rarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fairouz Grioui — UX Research &amp; Design Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case-study.css">
+<style>
+  /* ---------- Project timeline (this page only) ---------- */
+  .timeline-section .wrap { padding-top: 40px; padding-bottom: 60px; max-width: 920px; }
+  .timeline { position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 88px; top: 6px; bottom: 6px; width: 1px; background: var(--line-strong); }
+
+  .entry { position: relative; display: grid; grid-template-columns: 70px 32px 1fr; gap: 0 24px; padding: 44px 0; border-top: 1px solid var(--line); }
+  .entry:first-child { border-top: none; padding-top: 10px; }
+  .entry-year { font-family: var(--font-mono); font-size: 13px; color: var(--text-muted); padding-top: 6px; width: 75px; }
+  .entry-node { display: flex; justify-content: center; padding-top: 9px; }
+  .entry-node span { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: block; }
+
+  .entry-body { display: grid; grid-template-columns: 220px 1fr; gap: 28px; }
+  .snippet-frame { width: 220px; height: 150px; border: 1px solid var(--line-strong); overflow: hidden; }
+  .snippet-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .entry-title { font-family: var(--font-display); font-weight: 500; font-size: 22px; line-height: 1.2; margin: 0 0 10px; }
+  .entry-title a { color: inherit; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-position: 0 100%; background-repeat: no-repeat; background-size: 0% 1px; transition: background-size .25s ease; }
+  .entry-title a:hover { background-size: 100% 1px; }
+  .entry-desc { color: var(--text-muted); font-size: 15px; max-width: 52ch; margin-bottom: 14px; }
+
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tag-row span { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); border: 1px solid var(--line-strong); border-radius: 20px; padding: 3px 10px; }
+  .entry-link { font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 760px) {
+    .timeline::before { left: 6px; }
+    .entry { grid-template-columns: 20px 1fr; gap: 0 16px; }
+    .entry-year { display: none; }
+    .entry-node { padding-top: 6px; }
+    .entry-body { grid-template-columns: 1fr; }
+    .snippet-frame { width: 100%; height: 180px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <nav class="wrap" aria-label="Main">
+    <a href="index.html#about">&larr; Home</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="hero__title">UX Research &amp; Design Projects</h1>
+    </div>
+  </section>
+
+  <section class="timeline-section">
+    <div class="wrap">
+      <div class="timeline">
+
+        <article class="entry">
+          <div class="entry-year">PhD project<br>2025–2026</div>
+          <div class="entry-node"><span></span></div>
+          <div class="entry-body">
+            <a class="snippet-frame" href="uc-watch-pointer.html"><img src="resource/portfolio/WP/wp_logo_.png" alt="Watch-Pointer on a smartwatch"></a>
+            <div>
+              <h2 class="entry-title"><a href="uc-watch-pointer.html">Watch-Pointer: Touchless Interaction on a Smartwatch</a></h2>
+              <p class="entry-desc">One-handed, gesture- and pointer-based interaction on a smartwatch, to support interaction on the go and when the hands are busy.</p>
+              <div class="tag-row"><span>Mobile interaction</span><span>Pointer</span><span>Gesture input</span><span>Smartwatch</span><span>IMU</span><span>UX Research</span></div>
+              <a class="entry-link" href="uc-watch-pointer.html">View case study &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-year">PhD project<br>2023–2026</div>
+          <div class="entry-node"><span></span></div>
+          <div class="entry-body">
+            <a class="snippet-frame" href="uc-wrist-rehab.html"><img src="resource/portfolio/wrist-rehab/preview.png" alt="Smartwatch showing wrist range-of-motion charts"></a>
+            <div>
+              <h2 class="entry-title"><a href="uc-wrist-rehab.html">Guiding Wrist Rehabilitation with a Smartwatch: Challenges and Opportunities</a></h2>
+              <p class="entry-desc">A smartwatch can track and display real-time feedback for at-home wrist exercises. However, when the screen turns away, where should the feedback go?</p>
+              <div class="tag-row"><span>Data Viz</span><span>Rehabilitation</span><span>Smartwatch</span><span>IMU</span><span>UX Research</span></div>
+              <a class="entry-link" href="uc-wrist-rehab.html">View case study &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-year">PhD project<br>2021–2023</div>
+          <div class="entry-node"><span></span></div>
+          <div class="entry-body">
+            <a class="snippet-frame" href="uc-hr-visualization.html"><img src="resource/portfolio/HRZ/preview.jpg" alt="Heart rate visualizations on a smartwatch"></a>
+            <div>
+              <h2 class="entry-title"><a href="uc-hr-visualization.html">Designing Glanceable Heart Rate and Heart Rate Zone Visualizations for Smartwatches</a></h2>
+              <p class="entry-desc">Chart-based and inter-located visualizations to support fitness activity monitoring and decision-making on the go.</p>
+              <div class="tag-row"><span>Data Viz</span><span>Fitness &amp; Health Data</span><span>Smartwatch</span><span>VR Study</span><span>UX Research</span></div>
+              <a class="entry-link" href="uc-hr-visualization.html">View case study &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-year">MSc project<br>2019</div>
+          <div class="entry-node"><span></span></div>
+          <div class="entry-body">
+            <a class="snippet-frame" href="uc-bimanual-gesture.html"><img src="resource/portfolio/bimanual/apparatus.avif" alt="Two hands on a multi-touch trackpad"></a>
+            <div>
+              <h2 class="entry-title"><a href="uc-bimanual-gesture.html">Understanding Articulation in Complex Gesture Sequences</a></h2>
+              <p class="entry-desc">With practice, separate movements blend into one fluent motion. I designed a serious game to find out whether this also happens with two-handed multi-touch gestures.</p>
+              <div class="tag-row"><span>Touch interaction</span><span>Motor skills</span><span>Serious game</span><span>UX Research</span></div>
+              <a class="entry-link" href="uc-bimanual-gesture.html">View case study &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-year">MSc project<br>2018</div>
+          <div class="entry-node"><span></span></div>
+          <div class="entry-body">
+            <a class="snippet-frame" href="uc-interactive-map.html"><img src="resource/portfolio/map/preview.png" alt="Family locator map concept"></a>
+            <div>
+              <h2 class="entry-title"><a href="uc-interactive-map.html">Reification of a Sense of Presence: A Family-Aware Locator</a></h2>
+              <p class="entry-desc">Families want to know their loved ones are safe and to meet up easily. How can a map app share location within a close group, so that it feels like care rather than surveillance?</p>
+              <div class="tag-row"><span>Interactive map</span><span>Generative design</span><span>UX Design</span><span>UX Research</span></div>
+              <a class="entry-link" href="uc-interactive-map.html">View case study &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="next">
+  <div class="wrap">
+    <a class="eyebrow" href="index.html">&larr; Home</a>
+  </div>
+</footer>
+
+</body>
+</html>

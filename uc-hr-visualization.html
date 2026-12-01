@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Heart-Rate Zone Visualizations Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="https://kit.fontawesome.com/aacbc35144.js" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+
+<header class="topbar">
+  <nav class="wrap" aria-label="Main">
+    <a href="index.html#about">&larr; Home</a>
+    <div class="topbar__links">
+
+      <a href="portfolio-timeline.html">All projects &rarr;</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="tags">
+        <span class="tag tag--highlight">UX Research</span>
+        <span class="tag tag--highlight">Data Visualization</span>
+        <span class="tag">Fitness &amp; health data</span>
+        <span class="tag">Smartwatch</span>
+        <span class="tag">VR study</span>
+      </div>
+
+      <h1 class="hero__title">Designing Glanceable Heart Rate and Heart Rate Zone Visualizations for Smartwatches</h1>
+      <div>
+        <div class="hero__logo">
+          <img src="resource/portfolio/hrz/hr-vector_logo.jpg"/>
+        </div>
+        <p class="hero__sub">Investigating chart-based representations and inter-located visualizations to support fitness activity monitoring and decision-making on the go.</p>
+      </div>
+
+      <dl class="facts">
+        <div><dt>My role</dt><dd>Lead researcher <br> &amp; designer</dd></div>
+        <div><dt>Timeline</dt><dd>[2021–2022]</dd></div>
+        <div><dt>Methods</dt><dd>online survey, app audit, study, quantitative &amp; qualitative evaluation</dd></div>
+        <div><dt>Platforms</dt><dd>VR (Unity3D, Oculus Rift)</dd></div>
+        <div><dt>Published</dt><dd>ACM VRST 2021<br>IVAPP 2023</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--glance" aria-labelledby="glance">
+    <div class="wrap">
+      <h2 id="glance" class="section__kicker">At a glance</h2>
+      <div class="cards">
+        <div class="card">
+          <p class="eyebrow">The problem</p>
+          <p>During exercise, smartwatches show fitness data mostly as text. People then have to reflect on and estimate progress toward a goal mentally, mid-activity.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">The approach</p>
+          <p>Surveyed 57 people, audited popular smartwatch apps, designed three heart-rate zone visualizations and evaluated them in a VR study with 24 participants.</p>
+        </div>
+        <div class="card card--dark">
+          <p class="eyebrow">The outcome</p>
+          <p>Including a summary chart raised decision accuracy  by ≈10% and cut decision time by about 0.5 s. Overall, 83% of participants preferred the radial summary.</p>
+        </div>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <a href="#context">01 Problem</a>
+        <a href="#research">02 Research</a>
+        <a href="#insights">03 Insights</a>
+        <a href="#design">04 Design & Evaluation</a>
+        <a href="#outcome">05 Outcome</a>
+        <a href="#reflection">06 Takeaways</a>
+      </nav>
+    </div>
+  </section>
+
+  <section id="context" class="section" aria-labelledby="h-context">
+    <div class="wrap">
+      <p class="section__num">01</p>
+      <h2 id="h-context" class="section__title">Problem</h2>
+      <p class="lede lede--close">Through our <a href="https://osf.io/rbg64/files/n72q8">online survey</a> on fitness tracking: people tracked <strong>about six data types</strong> per activity on their smartwatch. During the activity, that data was shown mostly as text or text with icons, <b>rarely as a graph</b>.</p>
+
+      <p class="lede" style="margin-bottom: 5px;"><b>That gap matters:</b> text alone is fine for reading a single value, but reading inter-related data, analyzing trends, and drawing conclusions about progress toward a preset goal while on the go is far harder without a chart.</p>
+      <p class="lede">--> <em>users are left doing that mentally, mid-activity</em>.</p>
+
+      <figure class="usage">
+        <div class="usage__cols">
+          <div class="usage__col">
+            <h3>During the activity</h3>
+            <div class="usage__row"><span>Text</span><progress class="charts" value="48" max="100">48%</progress><span class="usage__val">48%</span></div>
+            <div class="usage__row"><span>Text &amp; icon</span><progress class="charts" value="38.3" max="100">38.3%</progress><span class="usage__val">38.3%</span></div>
+            <div class="usage__row"><span>Icon</span><progress class="charts" value="0.9" max="100">0.9%</progress><span class="usage__val">0.9%</span></div>
+            <div class="usage__row"><span>Graph &amp; text</span><progress value="9.7" max="100">9.7%</progress><span class="usage__val">9.7%</span></div>
+            <div class="usage__row"><span>Graph</span><progress value="3.1" max="100">3.1%</progress><span class="usage__val">3.1%</span></div>
+          </div>
+          <div class="usage__col">
+            <h3>After the activity</h3>
+            <div class="usage__row"><span>Text</span><progress class="charts" value="36.2" max="100">36.2%</progress><span class="usage__val">36.2%</span></div>
+            <div class="usage__row"><span>Text &amp; icon</span><progress class="charts" value="26.3" max="100">26.3%</progress><span class="usage__val">26.3%</span></div>
+            <div class="usage__row"><span>Icon</span><progress class="charts" value="1.4" max="100">1.4%</progress><span class="usage__val">1.4%</span></div>
+            <div class="usage__row"><span>Graph &amp; text</span><progress value="24.3" max="100">24.3%</progress><span class="usage__val">24.3%</span></div>
+            <div class="usage__row"><span>Graph</span><progress value="11.9" max="100">11.9%</progress><span class="usage__val">11.9%</span></div>
+          </div>
+        </div>
+
+        <div class="legend" role="list" aria-label="Chart legend">
+          <span class="legend-item" role="listitem">
+            <span class="legend-swatch legend-swatch--blue"></span>text- & icon-based representations
+          </span>
+          <span class="legend-item" role="listitem">
+            <span class="legend-swatch legend-swatch--orange"></span>graph-based representations
+          </span>
+        </div>
+        <figcaption style="text-align: center;">Fig 1. How tracked fitness data is shown during vs. after the activity (survey, n = 57). </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="research" class="section section--band" aria-labelledby="h-research">
+    <div class="wrap">
+      <p class="section__num">02</p>
+      <h2 id="h-research" class="section__title">Research Approach</h2>
+      <p class="lede">We applied a mixed-methods process, starting with grounding the problem in real behavior (by approaching real users) to creating and testing new designs in a controlled setting.</p>
+
+      <div class="usage oneimgframed" style="width: 30%; display: inline-block; height: 535px; vertical-align: center; border: none;">
+        <img src="resource/portfolio/hrz/HRZ_VIS_3.PNG" alt="Heart-rate zone screens from six existing fitness apps" loading="lazy">
+        <figcaption style="text-align: justify;">Fig 2. A selection of Heart Rate (HR) and Heart Rate Zone (HRZ) representations from third-party applications: (a) horizontal progress bar from the <i>Zones for Training</i> app,
+          (b) radial progress bar chart, and (c) vertical gauge from the <i>FITIV Pulse</i> app,
+          (d) radial gauge from the <i>Google Fit</i> app, and representations combining HR and HRZ data in the same view from
+          (e) the <i>HRZMon+</i> app: with a vertical and a progress bar chart, and (f) the <i>Cardiogram</i> app:
+          showing a bar chart encoding both data.</figcaption>
+      </div>
+
+      <div class="table-wrap" style="width: 785px">
+        <table class="data-table">
+          <thead>
+            <tr><th scope="col">Step</th><th scope="col">Participants / scope</th><th scope="col">Goal</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1-Online survey</td><td>57 people who track fitness data</td><td>Investigate what data people tracked, when, and how it is shown to them. <a href="https://osf.io/rbg64/files/n72q8">Survey materials (OSF)</a></td></tr>
+            <tr><td>2-Focus on one case</td><td>Heart rate (HR) &amp; HR zones</td><td>Explore common, goal-driven, and inter-related data types to ground the design</td></tr>
+            <tr><td>3-App audit</td><td>Third-party HR-zone apps (Fig. 2) from the Survey + common brands (e.g., Garmin, Apple Watch, Google Fit)</td><td>Examine how current HR and time-in-zone are represented on smartwatches</td></tr>
+            <tr><td>4-Controlled VR study</td><td>Evaluate different visualisation designs in guiding decisions during an activity (with 24 participants)</td><td>Assess answer accuracy, speed and confidence of decisions with each design, during a demanding activity</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="insights" class="section" aria-labelledby="h-insights">
+    <div class="wrap">
+      <p class="section__num">03</p>
+      <h2 id="h-insights" class="section__title section__title--spaced">Key Insights & Design Decisions</h2>
+      <div class="insights">
+        <div class="insight">
+          <div>
+            <p class="eyebrow">Insight 1: Survey</p>
+            <p class="insight__finding">1- During activity, most participants saw multiple (related and unrelated) data as text (Fig. 1).</p>
+            <p class="insight__finding">2- Heart rate data was common and helped monitoring physical performance.</p>
+            <blockquote class="quote" style="margin-top: 10px; padding: 0px 0 0px 10px;">
+              <p style="font-size: 13px; text-align: justify; line-height: normal;"><b style="font-size: 18px;">“</b>I usually run with my heart rate between 140 and 155 bpm. This helps me check if I'm overdoing things and if I'll be able to finish what I was planning to do.<b style="font-size: 18px;">”</b></p>
+              <footer style="font-size: 11px;">— Survey participant</footer>
+            </blockquote>
+          </div>
+          <div class="insight__decision">
+            <p class="eyebrow">Design decision</p>
+            <p>--> Prioritise simple, familiar, and glanceable charts to replace raw textual information during the activity.</p>
+            <p>--> Focus on inter-related information: heart rate and heart rate zone data to make decision about performance during physical activity.</p><br>
+          </div>
+        </div>
+        <div class="insight">
+          <div>
+            <p class="eyebrow">Insight 2: App audit</p>
+            <p class="insight__finding">1- Existing apps rarely show current HR and time-in-zone on the same screen. Most common scenarios require interaction to switch between views to connect related data.</p>
+            <p class="insight__finding">2- The few existing charts showing combined heart rate data inspired our design choice (Fig. 2).</p>
+          </div>
+          <div class="insight__decision">
+            <p class="eyebrow">Design decision</p>
+            <p>--> Both related data are placed together instead of spread across views.</p>
+            <p>--> Show data under different aggregation levels: 1) combined in one visualization, and 2) as separate visualizations in the same view.</p>
+          </div>
+        </div>
+        <div class="insight">
+          <div>
+            <p class="eyebrow">Insight 3: Visualizations and study task</p>
+            <p class="insight__finding">1- Which visualizations are best suited to showing the same inter-related data 1)  within a single representation and 2) across different representations?</p>
+            <p class="insight__finding">2- Which task suits our data and evaluation goal? How can physical activity be monitored using heart rate (HR) and heart rate zone (HRZ) data?</p>
+
+          </div>
+          <div class="insight__decision">
+            <p class="eyebrow">Design decision</p>
+            <p>--> <b>Low aggregated representation</b>. Bar chart can encode multiple data: the bar length depicts the average HR value per minute and the color-coding indicates the HRZ (Fig 3A).</p>
+            <p>--> <b>High aggregated representation</b>. We extend the bar chart with a separate summary chart (Fig 3B and C) to depict the amount of time spent per HRZ.</p>
+            <p>--> <b>Study task</b>. High-intensity Interval Training (HIT) alternates between HRZ by varying the exercise pace over set time periods. For each stimulus, participants decided whether to increase, decrease, or maintain their pace, based on their current HRZ and the time already spent in each zone.</p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="design" class="section section--band" aria-labelledby="h-design">
+    <div class="wrap">
+      <p class="section__num">04</p>
+      <h2 id="h-design" class="section__title">Designs Implementation and Evaluation</h2>
+      <p class="largeyebrow">two aggregation levels & two visualization designs</p>
+      <p class="lede">All three designs show the same data and share one base: a vertical bar chart of heart rate over the last 21 minutes. <strong>Bar height</strong> shows the HR value and <strong>bar color</strong> shows the zone (i.e., <span style="background-color: #FAEBA3;">low intensity: yellow</span>, <span style="background-color: #EDAE58;">moderate intensity: orange</span>, <span style="background-color: #D4442E; color: rgb(247, 247, 247);">high intensity: red</span>).
+        Two designs add a <b>summary</b> of the percentage of time spent in each zone, shown as a stacked horizontal and radial bar chart (Fig 3B and C, respectively).
+        In design (A) this information can be retrieved by grouping and counting similar HR zone bars together<br>
+      <b>Note</b>: All stimuli show data at an advanced level of the activity i.e., between 13 and 15 minutes of the exercise session.</p>
+
+      <div class="hero-gallery">
+        <figure>
+          <img src="resource/portfolio/hrz/R_R_min_01.png" alt="Smartwatch heart-rate bar chart without a summary">
+          <figcaption>A · No summary</figcaption>
+        </figure>
+        <figure>
+          <img src="resource/portfolio/hrz/O_O_min_01.png" alt="Smartwatch heart-rate bar chart with a horizontal time-in-zone summary">
+          <figcaption>B · Horizontal stacked bar summary</figcaption>
+        </figure>
+        <figure>
+          <img src="resource/portfolio/hrz/Y_Y_min_01.png" alt="Smartwatch heart-rate bar chart with a radial time-in-zone summary">
+          <figcaption>C · Radial stacked bar summary</figcaption>
+        </figure>
+      </div>
+      <p class="fine-print">Fig 3. Examples of the heart rate (HR) visualizations stimuli of our three designs showing current and previous HR values—without summary chart (A), HR visualization with horizontal bar chart summary (B) and HR visualization with radial bar chart summary (C). The horizontal and radial bar chart summary describe the amount of time spent in each HR zone.</p>
+
+      <div class="sidetoside">
+        <p class="largeyebrow">Evaluation under realistic distraction</p>
+        <div class="oneimgframed">
+          <img src="resource/portfolio/hrz/vr-study-hr.gif" alt="Participant catching balls in VR, then checking the virtual smartwatch" style="border: 1px solid rgb(202, 202, 202); border-radius: 5%;" loading="lazy">
+          <p class="fine-print" style="margin-top: 0px; text-align: center;">A participant performing the study task.</p>
+        </div>
+        <div class="side">
+          <p>To see which design works, not just which looks best, participants played a tennis-like VR game as their main task.
+            At random moments they checked visualizations on a virtual smartwatch and had to decide (within 10s) whether to: speed up, slow down or keep their pace to balance time across zones (i.e., 7 minutes each).</p>
+          <p>--> We conducted a within-subject study with 24 participants: Each performed 81 trials (3 conditions × 27 stimuli: 3 HRZ x 9 datasets) and a training phase first (<a href="https://osf.io/rbg64/files/osfstorage">all study stimuli</a>).</p>
+          <p>--> The possible decisions (increase, decrease, and continue) were balanced between the three HRZ and their presentation order was counterbalanced using a 3×3 Latin Square.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="outcome" class="section" aria-labelledby="h-outcome">
+    <div class="wrap">
+      <p class="section__num">05</p>
+      <h2 id="h-outcome" class="section__title section__title--spaced">Outcome</h2>
+      <div class="stats">
+        <div class="stat"><p class="stat__value">+~10 pts</p><p class="stat__desc">Decision <b>accuracy</b> with a summary chart</p></div>
+        <div class="stat"><p class="stat__value">~0.5 s</p><p class="stat__desc"><b>Faster</b> decisions with the summary designs</p></div>
+        <div class="stat"><p class="stat__value">83% votes</p><p class="stat__desc">Participants <b>preferred</b> the radial summary</p></div>
+      </div>
+
+      <p class="body-note">--> Both summary-chart versions beat the no-summary version on <b>accuracy</b> — 92.7% and 92.3% versus 83.0%.</p>
+      <p>--> The visualizations with summary were also the <b>fastest</b> to read, at roughly half a second quicker than the no-summary version. This may seem small, but when the watch is read in motion alongside another task, every fraction of a second away from the primary activity counts.</p>
+      <blockquote class="quote quote--close" style="margin: 12px 30px;">
+        <p style="font-size: 16px;">“it was difficult to solve the task without the summary.”</p>
+        <p style="font-size: 16px;"> “having a summary is a nice extra feature that is definitely helpful”</p>
+        <footer>— Study participants</footer>
+      </blockquote>
+      <p>--> <b>Confidence</b> also rose clearly when a summary was present, especially the radial one (see paper for more details about the results).</p>
+      <blockquote class="quote quote--close" style="margin: 12px 30px;">
+        <p style="font-size: 16px;">“The summary makes me feel more confident about my choice, given that I didn't take a lot of time to think about it.”</p>
+        <footer>— Study participant</footer>
+      </blockquote>
+      <p class="body-note"><b>--> Note.</b> The circular shape of the virtual smartwatch dial might have favored the radial summary bar chart in aesthetic rating, and thus, in overall preference over the horizontal summary bar chart.</p>
+    </div>
+  </section>
+
+  <section id="reflection" class="section section--tight-top" aria-labelledby="h-reflection">
+    <div class="wrap">
+      <p class="section__num">06</p>
+      <h2 id="h-reflection" class="section__title">Takeaways</h2>
+      <div>
+
+        <p><b>--> Small visualizations to support data analysis on the go.</b> Simple and familiar visualizations (i.e., <i class="fa-solid fa-chart-bar"></i> bar and <i class="fa-solid fa-rainbow"></i> radial charts) — as a replacement for raw textual data — can support reflection in a goal-oriented task on smartwatches.</p>
+        <p><b>--> Inter-related data calls for inter-located visualizations.</b> Small smartwatch displays can convey informative feedback, at different aggregation levels, with minimum interruption from the primary activity in a short amount of time (<i class="fa-solid fa-stopwatch"></i> <=5 s).</p>
+        <p><b>--> Aggregation levels can influence data reading performance.</b> Including the summary chart improved the data processing and the interpretation. Without a summary, people could still get the answer, but it cost them time, accuracy, and confidence.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="references" aria-labelledby="h-references">
+    <div class="wrap">
+      <div id="publications" class="pubs">
+        <p class="eyebrow">Publications</p>
+        <p>F. Grioui, T. Blascheck. <em>Study of Heart Rate Visualizations on a Virtual Smartwatch.</em> ACM VRST 2021. <a href="https://doi.org/10.1145/3489849.3489913">[DOI]</a></p>
+        <p>F. Grioui, T. Blascheck. <em>Heart Rate Visualizations on a Virtual Smartwatch to Monitor Physical Activity Intensity.</em> IVAPP 2023 (VISIGRAPP). <a href="https://www.scitepress.org/PublishedPapers/2023/116655/">[DOI]</a></p>
+        <p>Supplemental material: <a href="https://osf.io/rbg64/overview">[OSF link]</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="next">
+  <div class="wrap">
+
+    <a class="eyebrow" href="index.html">&larr; Home</a>
+    <a class="eyebrow" href="portfolio-timeline.html">All projects &rarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>

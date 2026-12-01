@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Bimanual Gesture Coarticulation Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="https://kit.fontawesome.com/aacbc35144.js" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case-study.css">
+<style>
+  /* ---------- Coarticulation page only ---------- */
+
+  /* Figures */
+  .fig { margin: 18px 0 8px; text-align: center; }
+  .fig img { max-width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); display: inline-block; }
+  .fig--md img { max-width: 720px; }
+  .fig figcaption { margin-top: 8px; font-size: 14px; color: var(--text-muted); text-align: center; }
+  .fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 18px 0 8px; align-items: start; }
+  .fig-grid .fig { margin: 0; }
+
+  /* Hypothesis quote */
+  .hypothesis { margin: 24px 0 0; padding: 18px 22px; background: var(--tint); border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; }
+  .hypothesis p { font-family: var(--font-display); font-size: 20px; font-style: italic; line-height: 1.4; color: var(--text); }
+
+  /* Levels */
+  .levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+  .level { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; text-align: center; }
+  .level b { display: block; font-family: var(--font-mono); font-size: 18px; color: var(--accent); }
+  .level span { font-size: 14px; color: var(--text-body); }
+  @media (max-width: 600px) { .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* Sequential vs overlapping execution */
+  .exec { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 18px 0; }
+  .exec__box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .exec__label { font-family: var(--font-mono); font-size: 13px; color: var(--text-label); margin-bottom: 10px; }
+  .exec__track { position: relative; height: 64px; }
+  .seg { position: absolute; height: 26px; border-radius: 4px; font-family: var(--font-mono); font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; color: var(--ink); }
+  .seg--t { background: #8FD3C3; }
+  .seg--r { background: #F6E4A8; }
+  .seg--s { background: #E9C3CF; }
+  .exec p { margin-top: 8px; font-size: 14px; color: var(--text-muted); }
+
+  /* Numbered design-decision lists */
+  .numbered { margin: 14px 0; border-top: 1px solid var(--line-strong); }
+  .numbered__item { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line-strong); }
+  .numbered__mark { font-family: var(--font-mono); font-size: 14px; color: var(--accent); padding-top: 2px; }
+  .numbered__item h3 { font-family: var(--font-body); font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+  .numbered__item p { font-size: 15px; color: var(--text-body); }
+
+  /* Quotes */
+  .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 14px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <nav class="wrap" aria-label="Main">
+    <a href="index.html#about">&larr; Home</a>
+    <div class="topbar__links">
+      <a href="portfolio-timeline.html">All projects &rarr;</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="tags">
+        <span class="tag tag--highlight">HCI Research</span>
+        <span class="tag tag--highlight">Game Design</span>
+        <span class="tag">Motor learning</span>
+        <span class="tag">Bimanual interaction</span>
+        <span class="tag">Multi-touch</span>
+      </div>
+
+      <h1 class="hero__title">Understanding Articulation in Complex Bimanual Gesture Sequences</h1>
+
+      <div>
+        <div class="hero__logo hero__logo--sm">
+          <img src="resource/portfolio/bimanual/coarticulation_logo.jpg" alt="Two-handed rotation, scaling and translation gestures"/>
+        </div>
+        <p class="hero__sub">With practice, separate movements blend into one fluent motion.
+          I designed a serious game to find out whether this also happens with two-handed multi-touch gestures.</p>
+      </div>
+
+      <dl class="facts">
+        <div><dt>My role</dt><dd>Master's thesis intern: game <br>design, development &amp; study</dd></div>
+        <div><dt>Timeline</dt><dd>April–August 2019</dd></div>
+        <div><dt>Lab</dt><dd>LIMSI-CNRS, AMI group, <br> Université Paris-Saclay</dd></div>
+        <div><dt>Methods</dt><dd>study, quantitative &amp; qualitative evaluation</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--glance" aria-labelledby="glance">
+    <div class="wrap">
+      <h2 id="glance" class="section__kicker">At a glance</h2>
+      <div class="rq-groups glance-pso">
+
+        <div class="rq">
+          <p class="rq__question">Does practice change how two-handed gestures are articulated?</p>
+          <p class="rq__head">RQ1</p>
+          <div class="cards">
+            <div class="card">
+              <p class="eyebrow">Problem 1</p>
+              <p class="card__title">Gestures are studied in isolation</p>
+              <p>Gesture-based systems mostly treat gestures as separate units, yet real sequences blend together (coarticulation). This is rarely studied for two-handed gestures in HCI.</p>
+            </div>
+            <div class="card card--dark">
+              <p class="eyebrow">→ Solution 1</p>
+              <p class="card__title">A controlled study on a multi-touch trackpad</p>
+              <p>Participants performed 240 two-handed sequences combining translation, rotation and scaling, while logging fingers and the manipulated object positions and motion.</p>
+            </div>
+            <div class="card card--outcome">
+              <p class="eyebrow">→ Outcome 1</p>
+              <p class="card__title">Faster, with fewer pauses</p>
+              <p>For all performed movement sequences, the last trials were significantly faster and had fewer pauses than the first ones, indicating smoother bimanual gestures.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rq">
+          <p class="rq__question">How to keep people engaged across hundreds of repetitions?</p>
+          <p class="rq__head">RQ2</p>
+          <div class="cards">
+            <div class="card">
+              <p class="eyebrow">Problem 2</p>
+              <p class="card__title">Motor learning needs many repetitions</p>
+              <p>Repeating the same gestures 240 times can cause boredom, fatigue and loss of focus, which can distort performance.</p>
+            </div>
+            <div class="card card--dark">
+              <p class="eyebrow">→ Solution 2</p>
+              <p class="card__title">A serious game for engagement</p>
+              <p>A space-themed matching game with four levels per transformation combinations, with visual and sound feedback and score and timer for motivation.</p>
+            </div>
+            <div class="card card--outcome">
+              <p class="eyebrow">→ Outcome 2</p>
+              <p class="card__title">Motivated participants & reduced fatigue</p>
+              <p>Some participants wanted to play beyond 30 repetitions, and many invented their own strategies to master the game.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <a href="#context">01 Problem</a>
+        <a href="#research">02 Research</a>
+        <a href="#design">03 Game Design</a>
+        <a href="#outcome">04 Outcome</a>
+        <a href="#reflection">05 Takeaways</a>
+      </nav>
+    </div>
+  </section>
+
+  <section id="context" class="section" aria-labelledby="h-context">
+    <div class="wrap">
+      <p class="section__num">01</p>
+      <h2 id="h-context" class="section__title">Problem</h2>
+      <p class="lede">We use both hands together all the time: typing on a phone or playing an instrument such as drums or a piano. With practice, sequences of movements change. Take the task of linking a set of ordered points: a novice draws <b>straight, segmented lines</b>, stopping at each point. An expert draws <b>curved, fluent lines</b>, and faster, because each movement already anticipates the next one.</p>
+      <figure class="fig fig--md">
+        <img src="resource/portfolio/bimanual/line-novice.png" alt="An expert's fluent curve through five points, with overlapping segments" loading="lazy">
+        <img src="resource/portfolio/bimanual/line-expert.png" alt="An expert's fluent curve through five points, with overlapping segments" loading="lazy">
+        <figcaption>Fig 1. Coarticulation evolution from the first trial (left) and after practice (right): adjacent movements overlap in space and time.</figcaption>
+      </figure>
+      <p class="lede lede--close">This spatio-temporal overlap of adjacent movements is called <strong>coarticulation</strong>. First described in speech production, it has since been studied in sign language, handwriting and music, and is considered a marker of <strong>expertise</strong>. In HCI, however, gesture recognition usually treats it as noise to remove, and it has rarely been studied for <strong>bimanual gesture sequences</strong>.</p>
+      <div class="cards cards--wide">
+        <div class="card">
+          <p class="eyebrow">Why it matters</p>
+          <p class="card__title">Toward systems that learn with their users</p>
+          <p>This work is part of the ANR project <a href="https://element-project.ircam.fr/">ELEMENT</a> (Enabling Learnability in Embodied Movement Interactions). Focusing on interactive systems that a novice can approach easily, and that adapt as the user's motor skills improve. Therefore, understanding coarticulation, as a visible sign of learning, is a first step.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">The challenge</p>
+          <p class="card__title">Observing learning takes many repetitions</p>
+          <p>Coarticulation only emerges through practice, so the study needed a two-handed task using various sequences of bimanual gestures, that people would willingly repeat several times, and a way to measure fluency in the motion data.</p>
+        </div>
+      </div>
+      <div class="hypothesis">
+        <p class="eyebrow">Hypothesis</p>
+        <p>“Through repeated executions of the proposed bimanual sequences, an evolution in task completion time and in the fluency of the gesture sequences will be observed.”</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="research" class="section section--band" aria-labelledby="h-research">
+    <div class="wrap">
+      <p class="section__num">02</p>
+      <h2 id="h-research" class="section__title">Research Approach</h2>
+      <p class="lede">I grounded the task design in motor learning theory: Fitts and Posner's stages of skill learning (cognitive, associative, autonomous)
+        and the <b>principles of motor learning</b>, which highlight two levers: the <b>structure of practice</b> (how much, how often, how complex) and the <b>nature of feedback</b> (e.g., haptic and audio).
+        The study then ran in two steps: a pilot to tune the game, and an exploratory within-subject experiment.</p>
+
+      <p class="largeyebrow">Designing the task</p>
+      <div class="numbered">
+        <div class="numbered__item">
+          <span class="numbered__mark">01</span>
+          <div>
+            <h3>Low coordination effort</h3>
+            <p>A <b>docking task</b> (aligning an object with a target using rotation, scaling and translation) relies on familiar, symmetrical and synchronous two-handed gestures, so participants could focus on the sequence rather than on coordinating their hands.</p>
+          </div>
+        </div>
+        <div class="numbered__item">
+          <span class="numbered__mark">02</span>
+          <div>
+            <h3>Favoring coarticulation</h3>
+            <p>Prior work showed that people coarticulate more between <b>co-aligned</b> segments. I chained several docking targets into a trajectory, mixing co-aligned and non-aligned segments.</p>
+          </div>
+        </div>
+        <div class="numbered__item">
+          <span class="numbered__mark">03</span>
+          <div>
+            <h3>Eight distinct sequences</h3>
+            <p>Two sequences per level, each unique to avoid transfer between them, with a common starting point, one running left-to-right and one right-to-left, and at least two co-aligned segments.</p>
+          </div>
+        </div>
+        <div class="numbered__item">
+          <span class="numbered__mark">04</span>
+          <div>
+            <h3>Common starting point</h3>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+              <p style="width: 750px;">All sequences start from a common origin departure point marked by two stickers on the trackpad.</p>
+              <img style="height: 75px; margin: -41px 0px -40px 170px; border-radius: 7%; border: 1px solid #ccc;" src="resource/portfolio/bimanual/trackpad.png"/>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <figure class="fig fig--md">
+        <img style="border: none; max-width: 930px;" src="resource/portfolio/bimanual/designs.png" alt="Grid of the eight game screens: two sequences for each of the four levels" loading="lazy">
+        <figcaption>Fig 2. Experiment gesture sequences: two sequences for each of the four transformation combination levels (T: Translation, R: Rotation, S: Scale).</figcaption>
+      </figure>
+
+      <br>
+      <p class="largeyebrow">Pilot study → design changes</p>
+      <p>A pilot with a first version of the game checked whether the number of repetitions was acceptable.</p>
+      <p>--> Some participants wished for fewer repetitions; others were ready to play more than 30 times per level.</p>
+      <p>--> Fatigue stayed low until the third level, where a short break was enough to continue.</p>
+      <p style="margin-top: 10px;">Actions based on the gathered feedback:</p>
+      <ul style="margin: 0px 0 0; padding-left: 20px; color: var(--text-body);">
+        <li>Doubled the training session from 5 to 10 repetitions per gesture sequence.</li>
+        <li>Made the targets reported as hard to reach more accessible.</li>
+        <li>Replaced a global 20-second timer (which participants ignored) with a <b>3-second timer</b> <img style="height: 25px;" src="resource/portfolio/bimanual/3-s-timer.png"/> on each target.
+          <br>This kept people moving fast and reduced noisy back-and-forth movements in the data.</li>
+      </ul>
+
+      <br>
+      <p class="largeyebrow">Experiment</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th scope="col">Participants</th><th scope="col">Study Design</th><th scope="col">Measures</th><th scope="col">Analysis</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>8 participants</td>
+              <td>within-subject: 2 sequences × 4 levels × 30 repetitions = <b>240 tasks</b>, after a training session</td>
+              <td>task completion time; finger positions and pressure; object position, rotation and scale; velocity; motivation and fatigue questionnaire after each session</td>
+              <td>two-way ANOVA with Tukey post-hoc tests; paired t-tests comparing the first 10 and last 10 trials</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="design" class="section section--band" aria-labelledby="h-design">
+    <div class="wrap">
+      <p class="section__num">03</p>
+      <h2 id="h-design" class="section__title">Game Design: A Manipulation and Matching Game in Space</h2>
+
+      <p class="largeyebrow">Gameplay</p>
+      <p>Participants move a virtual object onto a sequence of targets, as accurately and as fast as possible, with one finger of each hand: <b>translation</b> (T), <b>rotation</b> (R) and <b>scaling</b> (S). Each level adds a transformation to combine:</p>
+      <div class="levels" style="margin: 14px 111px;">
+        <div class="level"><b>T</b><span>Level 1: translation</span></div>
+        <div class="level"><b>T-R</b><span>Level 2: + rotation</span></div>
+        <div class="level"><b>T-S</b><span>Level 3: + scaling</span></div>
+        <div class="level"><b>T-R-S</b><span>Level 4: all three</span></div>
+      </div>
+      <div class="fig-grid">
+        <figure class="fig">
+          <img style="max-width: 450px; margin-left: 112px;" src="resource/portfolio/bimanual/rst-gestures.png" alt="Illustrations of rotation, scaling and translation with two fingers" loading="lazy">
+          <figcaption>Fig 3. The three basic bimanual gestures.</figcaption>
+        </figure>
+        <figure class="fig">
+          <img style="max-width: 450px; margin-right: 112px;" src="resource/portfolio/bimanual/serious-game.png" alt="Game object being matched to a sequence of targets" loading="lazy">
+          <figcaption>Fig 4. Matching the object to a sequence of targets.</figcaption>
+        </figure>
+      </div>
+
+      <br>
+      <p class="largeyebrow">Game rules</p>
+      <div class="numbered">
+        <div class="numbered__item">
+          <span class="numbered__mark">01</span>
+          <div><h3>Exactly two fingers</h3><p>The game starts, and the object appears, only when two fingers touch the trackpad. With more or fewer fingers, nothing moves.</p></div>
+        </div>
+        <div class="numbered__item">
+          <span class="numbered__mark">02</span>
+          <div><h3>No lifting</h3><p>To capture continuous sequences only, lifting a finger during a trial loses it.</p></div>
+        </div>
+        <div class="numbered__item">
+          <span class="numbered__mark">03</span>
+          <div><h3>3 seconds per target</h3><p>Each active target shows a circular timer. If it isn't matched in position, size and orientation within 3 seconds (Fig 4), it explodes and the trial is lost; otherwise the next target activates.</p></div>
+        </div>
+        <div class="numbered__item">
+          <span class="numbered__mark">04</span>
+          <div><h3>Five lives</h3><p>Each sequence is played 30 times, and players can lose up to 5 trials without losing the level.</p></div>
+        </div>
+      </div>
+
+      <br>
+      <p class="largeyebrow">Visual and audio design</p>
+      <p><b>Targets and manipulated object design.</b> To help orient the object during rotations, targets circles are split into a <span style="color:#b38a00;"><b>yellow</b></span> left-side and a <span style="color:#c0284f;"><b>magenta</b></span> right-side, matching the two finger stickers on the trackpad.
+      Upcoming unreachable targets are shown in black and white.</p>
+      <p>The manipulated object is represented with a "rifle sight" with an empty center, so the target stays visible underneath when the two overlap.
+        The border is transparent and follows the same color code as the targets.</p>
+      <div class="fig-grid">
+        <figure style="margin-left: 200px; width: 443px;">
+          <img style="border-radius: 5%;" src="resource/portfolio/bimanual/game-states.png" alt="Target states and the rifle-sight object in the game scene" loading="lazy">
+          <figcaption>Fig 5. Top: reachable target, unreachable target, active target with timer and the manipulated object. Bottom: a player reaching the first target.</figcaption>
+        </figure>
+        <figure style="margin-left: 80px;">
+          <img style="height: 349px; border-radius: 5%;" src="resource/portfolio/bimanual/video.gif"/>
+          <figcaption>Fig 6. A participant playing the game</figcaption>
+        </figure>
+      </div>
+      <p><b>Feedback combines sound and visuals.</b> a sound when the fingers touch down, a musical note when a target is matched, an explosion when a timer runs out, distinct sounds for losing and winning a trial, and a white trail following the object.</p>
+
+      <br>
+      <p class="largeyebrow">Interaction and set-up</p>
+      <p><b>Indirect interaction</b>: the hands act on a trackpad while the game appears on a monitor. This avoids the hands hiding the content, is more precise for this kind of docking task, and keeps attention on the combined result of both hands rather than on each hand separately.</p>
+
+      <p style="margin-top: 10px;"><b>Set-Up</b>: A <b>Unity</b> game connected to a <b>Sensel Morph</b> pressure-sensitive trackpad (230 × 130 mm active area, 20,000 sensors, 125 Hz), through the Klak Sensel API. A GoPro camera above the monitor filmed the participants' hands.</p>
+
+      <br>
+      <p class="largeyebrow">Measuring coarticulation</p>
+      <p>Each separate stroke produces its own bell-shaped peak in the object's velocity, with a <b>local minimum</b> between strokes (Fig 7).
+        As coarticulation grows, adjacent strokes overlap, we expect <b>fewer minima</b> with <b>higher values</b> as the object no longer comes to a full stop.</p>
+
+      <figure class="fig fig--md">
+        <img style="border: none;" src="resource/portfolio/bimanual/velocity-example.png" alt="Velocity curves of trials 1, 16 and 30 for one participant, with local minima marked" loading="lazy">
+        <figcaption>Fig 7. One participant's object velocity in trials 1, 16 and 30 of the same sequence. <br>Trial 1 has 6 low minima; trials 16 and 30 are shorter, with only 3 higher minima.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="outcome" class="section" aria-labelledby="h-outcome">
+    <div class="wrap">
+      <p class="section__num">04</p>
+      <h2 id="h-outcome" class="section__title section__title--spaced">Outcome</h2>
+      <div class="stats">
+        <div class="stat">
+          <p class="stat__title"><i class="fa-solid fa-stopwatch"></i> Faster</p>
+          <p class="stat__score">For <b>8/8</b> level × sequence conditions</p>
+          <p class="stat__desc">The last 10 trials were <b class="hl">significantly faster</b> than the first 10 in every condition.</p>
+        </div>
+        <div class="stat">
+          <p class="stat__title"><i class="fa-solid fa-wave-square"></i> Fewer pauses</p>
+          <p class="stat__score">For <b>8/8</b> level × sequence conditions</p>
+          <p class="stat__desc">The number of velocity minima <b class="hl">dropped significantly</b> in every condition.</p>
+        </div>
+        <div class="stat">
+          <p class="stat__title"><i class="fa-solid fa-chart-line"></i> Smoother</p>
+          <p class="stat__score">For <b>5/8</b> conditions</p>
+          <p class="stat__desc">Minimum velocities <b class="hl">rose significantly</b> in levels T and T-R, and T-S (first sequence).</p>
+        </div>
+      </div>
+
+      <p class="body-note">--> <b>Task completion time.</b> Completion time grew with the number of transformations to combine, from translation alone to all three (significant effect of level, F(3, 1596) = 540.3, p &lt; .01, with all levels differing from each other).</p>
+      <p> --> In level T-R, the sequence with highly co-aligned segments was significantly faster than the less aligned one, which fits the idea that co-alignment makes sequences easier; this was not confirmed in level T-S.</p>
+      <div class="fig-grid">
+
+        <figure class="fig">
+          <img src="resource/portfolio/bimanual/tct-over-trials_.png" alt="Line charts: completion time decreasing over 30 trials for each level" loading="lazy">
+          <figcaption>Fig 8. Completion time over the 30 trials, per level.</figcaption>
+        </figure>
+      </div>
+
+      <p class="body-note">--> <b>Motor learning and coarticulation.</b> participants became faster in every condition, and their movements had fewer pauses, a sign that strokes began to merge.</p>
+      <p>--> With all three transformations combined (T-R-S), speed and pauses improved, but the minimum values did not change significantly: 30 repetitions may not be enough to blend more complex sequences.</p>
+
+      <p class="body-note">--> <b>Engagement and strategies.</b> questionnaires after each session tracked motivation and fatigue, and video showed that learning was not only motor. Participants explored different strategies such as <b>planning their gestures</b> in the air or on the table before starting and <b>adapted their posture</b> by changing starting points or even moving their chair for large rotations.</p>
+
+      <div class="quotes">
+        <blockquote class="quote quote--close">
+          <p>"It's flexible and allows me to find different strategies, and I got to practice them and master the game eventually."</p>
+          <footer>— Participant</footer>
+        </blockquote>
+        <blockquote class="quote quote--close">
+          <p>"The game design got me into flow state."</p>
+          <footer>— Participant</footer>
+        </blockquote>
+        <blockquote class="quote quote--close">
+          <p>"The more I practice, the more I become the master of the game, and I feel motivated."</p>
+          <footer>— Participant</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="reflection" class="section section--tight-top" aria-labelledby="h-reflection">
+    <div class="wrap">
+      <p class="section__num">05</p>
+      <h2 id="h-reflection" class="section__title">Takeaways</h2>
+      <div>
+        <p><b>--></b> Repeating bimanual sequences made people faster and more fluent: the preliminary results support the hypothesis, even with a small sample.</p>
+        <p><b>--></b> Learning was <b>not only motor</b>: people also planned, anticipated and invented strategies that made their gestures more fluent.</p>
+        <p><b>--></b> Turning a repetitive study task into a <b>serious game</b> kept participants engaged over 240 trials.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="references" aria-labelledby="h-references">
+    <div class="wrap">
+      <div id="publications" class="pubs">
+        <p class="eyebrow">Report</p>
+        <p><em>Understanding Articulation in Complex Gesture Sequences</em> [<a href="resource/portfolio/bimanual/HCI_Internship_Presentation.pdf">Master's thesis slides</a>]</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="next">
+  <div class="wrap">
+    <a class="eyebrow" href="index.html">&larr; Home</a>
+    <a class="eyebrow" href="portfolio-timeline.html">All projects &rarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>

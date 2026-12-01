@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Watch-Pointer Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="https://kit.fontawesome.com/aacbc35144.js" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case-study.css">
+<style>
+  /* ---------- Watch-Pointer page only ---------- */
+
+  /* Task completion time: grouped horizontal bars */
+  .tct { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; }
+  .tct__title { font-weight: 600; margin-bottom: 4px; }
+  .tct__group { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  .tct__group:first-of-type { border-top: none; }
+  .tct__label { font-size: 14px; font-weight: 500; grid-row: span 2; }
+  .tct__row { display: grid; grid-template-columns: minmax(0, 1fr) 64px; gap: 10px; align-items: center; }
+  .tct__track { height: 12px; background: var(--chart-track); border-radius: 3px; overflow: hidden; }
+  .tct__bar { height: 100%; border-radius: 3px; }
+  .tct__bar--walk { background: #d8702c; }
+  .tct__bar--bags { background: #527FA6; }
+  .tct__val { font-family: var(--font-mono); font-size: 13px; }
+  .tct figcaption { margin-top: 8px; font-size: 14px; color: var(--text-muted); }
+
+  /* Ratings heat-map table (median Likert ratings, 1–5) */
+  .ratings { width: 100%; min-width: 0; border-collapse: collapse; font-size: 15px; text-align: center; }
+  .ratings th { background: var(--paper); font-weight: 600; padding: 8px 4px; font-size: 14px; }
+  .ratings th.sub { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--text-label); }
+  .ratings td { padding: 8px 4px; border-top: 1px solid var(--line); font-family: var(--font-mono); }
+  .ratings td:first-child, .ratings th:first-child { text-align: left; font-family: var(--font-body); font-weight: 500; padding-left: 14px; }
+  .ratings .gap { border-left: 2px solid var(--surface); }
+  .r1 { background: #E3B23C; }
+  .r2 { background: #F6E4A8; }
+  .r3 { background: #EEF0EE; }
+  .r4 { background: #B7CDE6; }
+  .r5 { background: #3F6FA8; color: #FFFFFF; }
+  .ratings-wrap { border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; background: var(--surface); }
+  .scale { font-size: 13px; color: var(--text-muted); margin-top: 10px; text-align: justify;}
+  .scale span.chip { width: 14px; text-align: center; font-family: var(--font-mono); border-radius: 2px; display: inline-block; margin-right: 2px;}
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <nav class="wrap" aria-label="Main">
+    <a href="index.html#about">&larr; Home</a>
+    <div class="topbar__links">
+      <a href="portfolio-timeline.html">All projects &rarr;</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="tags">
+        <span class="tag tag--highlight">UX Research</span>
+        <span class="tag tag--highlight">Interaction Design</span>
+        <span class="tag">Smartwatch</span>
+        <span class="tag">IMU</span>
+        <span class="tag">Pointer</span>
+        <span class="tag">Gesture input</span>
+        <span class="tag">Mobile interaction</span>
+      </div>
+
+      <h1 class="hero__title">Watch-Pointer: Touchless Interaction on a Smartwatch</h1>
+
+      <div>
+        <div class="hero__logo">
+          <img src="resource/portfolio/wp/wp_logo_.png" alt="Watch-Pointer icon"/>
+        </div>
+        <p class="hero__sub">We explore <b>Watch Pointer</b> (WP): one handed, gesture- and pointer-based interactions on a smartwatch to support on-the-go interactions in mobile and busy hands contexts.</p>
+      </div>
+
+      <dl class="facts">
+        <div><dt>My role</dt><dd>Lead researcher <br> &amp; designer</dd></div>
+        <div><dt>Timeline</dt><dd><span>[2025–2026]</span></dd></div>
+        <div><dt>Methods</dt><dd>study, quantitative &amp; qualitative evaluation</dd></div>
+        <div><dt>Platform</dt><dd>Google Pixel Watch 2 <br> (Wear OS)</dd></div>
+        <div><dt>Published</dt><dd>ACM SUI 2026 poster</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--glance" aria-labelledby="glance">
+    <div class="wrap">
+      <h2 id="glance" class="section__kicker">At a glance</h2>
+      <div class="rq-groups glance-pso">
+
+        <div>
+
+          <div class="cards">
+            <div class="card">
+              <p class="eyebrow">Problems</p>
+              <p class="card__title">Touch input challenges on a small &amp; mobile display</p>
+              <p>--> The <b>fat-finger</b> effect: When touching the screen the finger occludes parts of it.</p>
+              <p>--> <b>Busy hands</b>: Hands are not free for interaction with the smartwatch.</p>
+            </div>
+            <div class="card">
+              <p class="eyebrow">→ Solution</p>
+              <p class="card__title">A Watch Pointer (WP) driven by the wrist movement</p>
+              <p>An on-screen pointer follows the wrist's movements, measured by the watch's motion sensors. Touchless interaction solves the screen occlusion problem and enables one-handed interaction.</p>
+            </div>
+            <div class="card card--dark">
+              <p class="eyebrow">→ Outcome</p>
+              <p class="card__title">WP is helpful for short interactions while in motion</p>
+              <p>--> Short interactions such as hover &amp; selection were more appreciated than map and list navigation.</p>
+              <p>--> Walking and carrying bags increased task load and completion time.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <a href="#context">01 Problem</a>
+        <a href="#research">02 Research</a>
+        <a href="#design">03 Implementation & Design</a>
+        <a href="#outcome">04 Outcome</a>
+        <a href="#reflection">05 Takeaways</a>
+      </nav>
+    </div>
+  </section>
+
+  <section id="context" class="section" aria-labelledby="h-context">
+    <div class="wrap">
+      <p class="section__num">01</p>
+      <h2 id="h-context" class="section__title">Problem</h2>
+      <p class="lede">Touch remains the standard way to use a smartwatch, but it comes with known issues: the finger <strong>occludes</strong> the small screen, selection is <strong>less accurate</strong>, and it takes <strong>both hands</strong>.
+        On the move, this gets more inconvenient. Prior work moved touch to the <strong>bezel</strong>, added a <strong>magnified callout</strong>, or used a <strong>fine-tip stylus</strong>, but all still need the other hand.</p>
+      <div class="cards cards--wide">
+        <div class="card">
+          <p class="eyebrow">Question 1</p>
+          <p class="card__title">Can touchless interaction help?</p>
+          <p>Wrist gestures (e.g., tilting, rotating) need only the arm wearing the watch and for precision we added a pointer on the screen.
+          <br><strong>--> Watch-Pointer</strong> combines a gesture-controlled <b>pointer</b> with wrist <b>gestures</b>, sensed and displayed on the smartwatch.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Question 2</p>
+          <p class="card__title">Is it helpful in mobile and cumbersome situations?</p>
+          <p>Apple Watch recently introduced a similar assistive <a href="https://support.apple.com/en-us/111111">Motion Pointer</a>, but its effectiveness had not been empirically evaluated yet.
+          <br><b>--></b> We tested Watch-Pointer on common smartwatch tasks under different mobility and busy-hands conditions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research" class="section section--band" aria-labelledby="h-research">
+    <div class="wrap">
+      <p class="section__num">02</p>
+      <h2 id="h-research" class="section__title">Research Approach</h2>
+      <p class="lede">An exploratory, within-subject lab study: every participant performed six interaction tasks under three conditions. The order was counterbalanced with a 3×3 Latin square, and a training phase came first.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th scope="col">Participants</th><th scope="col">Tasks</th><th scope="col">Conditions</th><th scope="col">Measures</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>15 participants </td>
+              <td>(1) <b>hover</b> &amp; (2) <b>select</b> on charts, (3) <b>pan</b> &amp; (4) <b>zoom</b> a map, (5) <b>scroll</b> &amp; (6) <b>navigate</b> a list</td>
+              <td><i class="fa-solid fa-person"></i><b>standing</b> vs. <i class="fa-solid fa-person-walking"></i><b>walking</b> vs. <i class="fa-solid fa-person-walking"></i><b>walking + <i class="fa-solid fa-bag-shopping"></i>carrying bags</b></td>
+              <td>task completion time, Likert-scale ratings: liking, helpfulness, mental and physical load, and qualitative feedback</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sideinfo sideinfo--small">
+        <p class="bulletpoint"><i class="fa-solid fa-person"></i> <strong class="dark">Standing.</strong> Free hands, no movement: the baseline.</p>
+        <p class="bulletpoint"><i class="fa-solid fa-person-walking"></i> <strong class="dark">Walking.</strong> Normal pace, along a continuous circular path.</p>
+        <p class="bulletpoint"><i class="fa-solid fa-person-walking"></i><i class="fa-solid fa-bag-shopping"></i> <strong class="dark">Walking with busy hands.</strong> Walking while carrying two bags of 1.6 kg each.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="design" class="section section--band" aria-labelledby="h-design">
+    <div class="wrap">
+      <p class="section__num">03</p>
+      <h2 id="h-design" class="section__title">Implementation &amp; Interaction Design</h2>
+
+      <p class="largeyebrow">The pointer</p>
+      <p class="bottomspacing">Watch-Pointer appears as a small, unfilled <span class="ring-icon" aria-hidden="true"></span> red circle (radius 12 px) and is controlled by the wearer's wrist movements,
+        using the smartwatch's inertial measurement unit (IMU). We designed six interactions in total: three everyday scenarios x two interactions:</p>
+
+      <div class="hero-gallery">
+        <figure>
+          <img src="resource/portfolio/wp/hover-selection.gif" alt="Pointer hovering over a bar in a step-count bar chart">
+          <figcaption>Fig 1. hover and select chart items</figcaption>
+        </figure>
+
+        <figure>
+          <img src="resource/portfolio/wp/WP-map-nav.gif" alt="Map with two location markers navigated with the pointer">
+          <figcaption>Fig 2. map panning and zooming</figcaption>
+        </figure>
+        <figure>
+          <img src="resource/portfolio/wp/list-navigation.gif" alt="Nested contact list scrolled with the pointer">
+
+          <figcaption>Fig 3. list scrolling and navigation</figcaption>
+        </figure>
+      </div>
+      <p class="bulletpoint topspacing"><strong class="dark">1. hover and select chart items.</strong> When the pointer comes within its radius of a bar or data point, the item turns red and shows its value. A pink line around the screen edge counts down, and after <b>1.2 s</b> of hovering the item is selected.</p>
+      <p class="bulletpoint"><strong class="dark">2. panning and zooming a map.</strong> Rotating the wrist moves the pointer sideways and pans the map. Continuously tilting the wrist down <img style="width: 30px; vertical-align: top;" src="resource/portfolio/wp/zoom-in.jpg"/>or up <img style="width: 42px; vertical-align: middle;" src="resource/portfolio/wp/zoom-out.jpg"/> by about <b>30°</b> zooms in or out, for example to reveal a train station near a marker.</p>
+      <p class="bulletpoint"><strong class="dark">3. scrolling and navigating a vertical list.</strong> Moving the pointer toward the top or bottom edge scrolls a nested contact list, and scrolling stops near the center. After selecting an item, a <b>short, firm</b> forearm tilt down <img style="width: 30px; vertical-align: text-top;" src="resource/portfolio/wp/zoom-in.jpg"/>or up <img style="width: 45px; vertical-align: middle;" src="resource/portfolio/wp/zoom-out.jpg"/> moves forward or back through the list levels.</p>
+
+      <br>
+      <p class="largeyebrow">Design Principles</p>
+      <div class="callout">
+        <div>
+          <ul>
+            <li><b>The pointer appearance.</b> the pointer size was calibrated to be precise enough for fine-grained elements, yet large enough to stay visible on a 41 mm smartwatch display.
+              The pointer has a transparent filling to avoid obscuring the underlying content.</li>
+              <li><b>The pointer movement.</b> we defined three movement speeds for the pointer (slow, moderate, and fast), so it fits users preferences and use case.</li>
+            <li><b>One-handed touchless interaction.</b> every interaction uses only the arm wearing the smartwatch, so the other hand stays free and does not cover the screen.</li>
+            <li><b>Dwell instead of tap.</b> a 1.2 s hover selects an item, which prevents accidental selections from small arm movements.</li>
+
+            <li><b>Distinct gesture vocabulary.</b> continuous tilts for zooming versus short, firm tilts for list navigation, so the two can't be confused.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="outcome" class="section" aria-labelledby="h-outcome">
+    <div class="wrap">
+      <p class="section__num">04</p>
+      <h2 id="h-outcome" class="section__title section__title--spaced">Outcome</h2>
+      <div class="stats">
+        <div class="stat">
+          <p class="stat__title">Item Hover &amp; Selection</p>
+          <p class="stat__score"><b>14/15</b> rates: it is helpful on the go</p>
+          <p class="stat__desc"><b class="hl">Well liked</b> and rated <b class="hl">helpful</b>. The mental (and physical for hover) demand stayed relatively low while walking. The 2<sup>nd</sup> <b class="hl">lowest completion time</b> to baseline.</p>
+        </div>
+        <div class="stat">
+          <p class="stat__title">Map Pan &amp; Zoom</p>
+          <p class="stat__score"><b>10/15</b> rates: it is helpful on the go</p>
+          <p class="stat__desc">Map panning is <b class="hl">least liked</b> and the most <b class="hl">physically</b>, but also <b class="hl">mentally demanding</b> with extra weight. The <b class="hl">highest completion time</b> compared to baseline.</p>
+        </div>
+        <div class="stat">
+          <p class="stat__title">List Scroll & Navigation</p>
+          <p class="stat__score"><b>8/15</b> rates: it is helpful on the go</p>
+          <p class="stat__desc">List navigation is <b class="hl">least liked</b> and perceived as <b class="hl">mentally demanding</b> when carrying extra weight. The <b class="hl">smallest completion time</b> difference to baseline.</p>
+        </div>
+      </div>
+
+      <div class="figures" style="margin-top: 20px;">
+        <figure>
+          <div class="ratings-wrap">
+            <table class="ratings">
+              <thead>
+                <tr><th rowspan="2" scope="col">Interaction</th><th rowspan="2" scope="col">Liking</th><th rowspan="2" scope="col">Helpful</th><th colspan="3" scope="colgroup" class="gap">Mental demand</th><th colspan="3" scope="colgroup" class="gap">Physical demand</th></tr>
+                <tr><th class="sub gap" title="Standing">Stand</th><th class="sub" title="Walking">Walk</th><th class="sub" title="Walking with bags">Bags</th><th class="sub gap" title="Standing">Stand</th><th class="sub" title="Walking">Walk</th><th class="sub" title="Walking with bags">Bags</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Hover</td><td class="r4">4</td><td class="r4">4</td><td class="r2 gap">2</td><td class="r2">2</td><td class="r3">3</td><td class="r1 gap">1</td><td class="r2">2</td><td class="r4">4</td></tr>
+                <tr><td>Selection</td><td class="r4">4</td><td class="r4">4</td><td class="r2 gap">2</td><td class="r2">2</td><td class="r3">3</td><td class="r2 gap">2</td><td class="r3">3</td><td class="r4">4</td></tr>
+                <tr><td>Panning</td><td class="r3">3</td><td class="r3">3</td><td class="r2 gap">2</td><td class="r3">3</td><td class="r4">4</td><td class="r2 gap">2</td><td class="r3">3</td><td class="r5">5</td></tr>
+                <tr><td>Zoom</td><td class="r4">4</td><td class="r4">4</td><td class="r2 gap">2</td><td class="r2">2</td><td class="r3">3</td><td class="r2 gap">2</td><td class="r2">2</td><td class="r4">4</td></tr>
+                <tr><td>Scroll</td><td class="r4">4</td><td class="r4">4</td><td class="r2 gap">2</td><td class="r3">3</td><td class="r3">3</td><td class="r2 gap">2</td><td class="r3">3</td><td class="r4">4</td></tr>
+                <tr><td>Navigation</td><td class="r3">3</td><td class="r3">3</td><td class="r2 gap">2</td><td class="r3">3</td><td class="r4">4</td><td class="r2 gap">2</td><td class="r3">3</td><td class="r4">4</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="scale">Tab 2. Ratings of the liking, helpfulness, mental, and physical demand of the WP interactions on a five-point Likert scale:
+            Not at all <span class="chip r1">1</span><span class="chip r2">2</span><span class="chip r3">3</span><span class="chip r4">4</span><span class="chip r5">5</span> Very (helpful, demanding)</div>
+        </figure>
+
+        <figure class="tct">
+          <p class="tct__title">Difference in task completion time compared with standing</p>
+          <div class="legend" role="list" aria-label="Chart legend">
+            <span class="legend-item" role="listitem"><span class="legend-swatch legend-swatch--orange"></span>Walking</span>
+            <span class="legend-item" role="listitem"><span class="legend-swatch legend-swatch--blue"></span>Walking + carrying bags</span>
+          </div>
+
+          <div class="tct__group">
+            <span class="tct__label">Hover &amp; select</span>
+            <div class="tct__row"><div class="tct__track"><div class="tct__bar tct__bar--walk" style="width:26.3%"></div></div><span class="tct__val">+9.2 s</span></div>
+            <div class="tct__row"><div class="tct__track"><div class="tct__bar tct__bar--bags" style="width:40%"></div></div><span class="tct__val">+14.0 s</span></div>
+          </div>
+          <div class="tct__group">
+            <span class="tct__label">Pan &amp; zoom</span>
+            <div class="tct__row"><div class="tct__track"><div class="tct__bar tct__bar--walk" style="width:46.3%"></div></div><span class="tct__val">+16.2 s</span></div>
+            <div class="tct__row"><div class="tct__track"><div class="tct__bar tct__bar--bags" style="width:93.1%"></div></div><span class="tct__val">+32.6 s</span></div>
+          </div>
+          <div class="tct__group">
+            <span class="tct__label">List navigation</span>
+            <div class="tct__row"><div class="tct__track"><div class="tct__bar tct__bar--walk" style="width:8.6%"></div></div><span class="tct__val">+3.0 s</span></div>
+            <div class="tct__row"><div class="tct__track"><div class="tct__bar tct__bar--bags" style="width:26.3%"></div></div><span class="tct__val">+9.2 s</span></div>
+          </div>
+          <figcaption>Fig 4. Increase in mean task completion time per interaction combination for the walking and walking with bags compared with the standing condition.</figcaption>
+        </figure>
+      </div>
+
+      <p class="body-note">--> <b>The locomotion made every task more temporally, mentally and physically demanding, and carrying bags amplified the effect.</b></p>
+      <p>--> <b>Map panning</b> took the biggest hit, about <b>doubling</b> its extra time (from +16.2 s to +32.6 s) and recording the <b>highest mental</b> and <b>physical load</b> ratings (4 and 5, respectively) <b>--></b> Holding bags for over a minute while rotating the wrist caused <b>arm fatigue</b>.</p>
+      <p>--> <b>Hover</b> and <b>zoom</b> interactions are rated least mentally and physically demanding while walking.</p>
+      <p>--> Participants described the <b>walking</b> condition as more <b>mentally</b> than physically demanding, since they had to coordinate two tasks (walking and interacting with the smartwatch), while <b>carrying bags</b> made the task more <b>physically</b> demanding.</p>
+    </div>
+  </section>
+
+  <section id="reflection" class="section section--tight-top" aria-labelledby="h-reflection">
+    <div class="wrap">
+      <p class="section__num">05</p>
+      <h2 id="h-reflection" class="section__title">Takeaways</h2>
+      <div>
+        <p><b>--></b> Watch-Pointer works well for <b>short interactions</b> (hover and selection) with simple visualizations (charts and maps) and for <b>scrolling</b> through a list on the go, with no second hand and no occluded screen.</p>
+        <p><b>--></b> Long, continuous wrist movements</b> (such as panning a map) don't scale to busy-hands situations: the arm tires quickly while carrying weight.</p>
+        <p><b>--></b> Feedback uncovered potential use cases: 1) as an <b>assistive interaction</b> dedicated to individuals with a disability and 2) with <b>games</b>.</p>
+        <p><b>--> Possible Improvements.</b> Next design iteration should consider:</p>
+        <p class="bulletpoint">• <b>Stabilizing the pointer movement.</b> using a <b><i>snap effect</i></b> can help resist small movement jitters by sticking the pointer within the hovered item area. It also facilitates the selection of small items (e.g., a line chart data point, Fig 6)</p>
+        <p class="bulletpoint">• <b>Make the pointer seamless.</b> as transparent as possible so it doesn't hide content, and shaped to fit the hovered item. Where items are tightly packed (e.g., line charts), highlight the closest item by changing its color (Fig 5, left) or emphasizing its size (Fig 5, right).</p>
+        <p class="bulletpoint">• <b>Cut waiting time:</b> a shorter dwell countdown for list navigation and a faster pointer for long map distances, can reduce interaction time and consequently arm fatigue.</p>
+
+        <div class="hero-gallery" style="margin-top: 10px;">
+          <figure style="background: white;">
+            <img style="height: 260px;" src="resource/portfolio/wp/new-pointer-design.jpg" alt="seamless pointer">
+            <figcaption style="text-align:justify; color: rgb(94, 94, 94);">Fig 5. Illustrations showing an invisible or highly transparent pointer (represented with a
+              cross cursor to indicate the pointer position on the screen) with the list scroll (top) and line chart (bottom) UIs: the
+              pointer highlights the closest item to its position with color (left) and with color and size (right).</figcaption>
+          </figure>
+
+          <figure style="background: white;">
+            <img style="height: 260px; max-width: 473px;" src="resource/portfolio/wp/snap.jpg" alt="snap pointer">
+            <figcaption style="text-align:justify; color: rgb(94, 94, 94);">Fig 6. An example illustrating the pointer snap effect on line chart data points: twisting the wrist toward the right side would snap the pointer to the next closest item on the right side.</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="references" aria-labelledby="h-references">
+    <div class="wrap">
+      <div id="publications" class="pubs">
+        <p class="eyebrow">Publication</p>
+        <p>F. Grioui, M. U. Wohlfarth, T. Blascheck. <em>Watch-Pointer: Touchless Interaction on a Smartwatch.</em> ACM SUI 2026. <a href="https://doi.org/10.1145/3822518.3839304">DOI</a></p>
+        <p>Supplemental material (videos, detailed results): <a href="https://osf.io/ntx8m/overview">[OSF link]</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="next">
+  <div class="wrap">
+    <a class="eyebrow" href="index.html">&larr; Home</a>
+    <a class="eyebrow" href="portfolio-timeline.html">All projects &rarr;</a>
+  </div>
+</footer>
+
+</body>
+</html>
