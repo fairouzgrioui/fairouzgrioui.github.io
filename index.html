@@ -9,6 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://kit.fontawesome.com/aacbc35144.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="css/style_index.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/accordion.js" defer></script>
 </head>
 <body>
 
@@ -169,16 +171,16 @@
     <section id="experience">
       <div class="section-head">
         <p class="section__num">03</p>
-        <h2 class="section__title">Experience</h2>
+        <h2 class="section__title">Work Experience</h2>
       </div>
 
-      <ol class="timeline">
-        <li class="timeline__item">
+      <ol class="timeline" data-accordion>
+        <li class="timeline__item" data-acc-item>
           <span class="timeline__year">Feb 2021 – now</span>
           <div class="job">
-            <p class="job__title">Doctoral Researcher</p>
+            <h3 class="job__title"><button class="job__toggle" type="button" aria-expanded="true" aria-controls="job-1">Doctoral Researcher</button></h3>
             <p class="job__org"><a href="https://www.vis.uni-stuttgart.de/en/">@Institute of Visualization and Interactive Systems (VIS)</a>, University of Stuttgart, Germany</p>
-            <ul class="job__desc">
+            <ul class="job__desc acc-panel" id="job-1">
               <li>Conducted empirical research studies evaluating human perception of and interaction with data visualizations on small and mobile devices</li>
               <li>Applied user-centered and evaluation methods, including user studies, usability testing, and qualitative and quantitative analysis</li>
               <li>Developed WearOS smartwatch applications with Java and Kotlin using Android Studio to support user studies</li>
@@ -189,12 +191,12 @@
           </div>
         </li>
 
-        <li class="timeline__item">
+        <li class="timeline__item" data-acc-item>
           <span class="timeline__year">Feb – Sep 2020</span>
           <div class="job">
-            <p class="job__title">Learning Game Developer</p>
+            <h3 class="job__title"><button class="job__toggle" type="button" aria-expanded="true" aria-controls="job-2">Learning Game Developer</button></h3>
             <p class="job__org"><a href="https://dragonbox.com">@Kahoot! - DRAGONBOX</a>, Paris, France</p>
-            <ul class="job__desc">
+            <ul class="job__desc acc-panel" id="job-2">
               <li>Developed gameplay modules in C# and Unity3D for a multi-platform educational game series dedicated to
               teaching math (<a href="https://dragonbox.com/products/numbers">Nooms</a>) at schools across Norway, Finland and France</li>
               <li>Worked in cross-functional Agile (Scrum) teams and collaborated on multinational projects.</li>
@@ -203,12 +205,12 @@
           </div>
         </li>
 
-        <li class="timeline__item">
+        <li class="timeline__item" data-acc-item>
           <span class="timeline__year">April – Sep 2019</span>
           <div class="job">
-            <p class="job__title">Research Internship</p>
+            <h3 class="job__title"><button class="job__toggle" type="button" aria-expanded="true" aria-controls="job-3">Research Internship</button></h3>
             <p class="job__org"><a href="https://www.lisn.upsaclay.fr/">@LIMSI (now LISN) - AMI Group</a>, Paris-Saclay, France</p>
-            <ul class="job__desc">
+            <ul class="job__desc acc-panel" id="job-3">
               <li>Developed a serious game in C# and Unity with Sensel Touchpad to study bimanual movement articulation in
               complex gesture sequences</li>
               <li>Designed and conducted a user study to evaluate participants' performance.</li>
@@ -217,12 +219,12 @@
           </div>
         </li>
 
-        <li class="timeline__item">
+        <li class="timeline__item" data-acc-item>
           <span class="timeline__year">Jul 2014 – Sep 2018</span>
           <div class="job">
-            <p class="job__title">Front-end Developer</p>
+            <h3 class="job__title"><button class="job__toggle" type="button" aria-expanded="true" aria-controls="job-4">Front-end Developer</button></h3>
             <p class="job__org"><a href="https://www.actia.com/en/tunisia">@ACTIA Engineering</a>, Ariana, Tunisia</p>
-            <ul class="job__desc">
+            <ul class="job__desc acc-panel" id="job-4">
               <li>Maintained and extended modules for an automotive diagnostic tool for PSA Group (now Stellantis)</li>
               <li>Wrote software specifications for new features and modules</li>
               <li>Developed front-end features with HTML5, CSS, JS, KENDO-UI, and BOOTSTRAP</li>

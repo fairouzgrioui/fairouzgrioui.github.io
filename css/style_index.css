@@ -40,7 +40,7 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, p, dl, dd, ol, ul, figure { margin: 0; }
+h1, h2, h3, p, dl, dd, ol, ul, figure { margin: 0; }
 img { max-width: 100%; display: block; }
 a { color: var(--link); }
 a:hover { color: var(--ink); }
@@ -159,6 +159,7 @@ a.tag:hover { color: inherit; filter: brightness(1.08); }
 .facts dd { margin-top: 4px; font-size: 15px; font-weight: 500; }
 
 .facts div { margin-left: 15px; }
+.facts dd { overflow-wrap: anywhere; }
 
 /* ---------- Section headings (match case-study) ---------- */
 .section-head { margin-bottom: 22px; }
@@ -268,6 +269,30 @@ a.tag:hover { color: inherit; filter: brightness(1.08); }
 
 /* Experience */
 .job__title { font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1.25; }
+
+/* Each job's details open one at a time (see js/accordion.js) */
+.job__toggle {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.job__toggle::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-bottom: 4px;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(45deg);
+  transition: transform .2s;
+}
+.job__toggle[aria-expanded="true"]::after { transform: rotate(-135deg); margin-bottom: -4px; }
+.job__toggle:hover { color: var(--accent); }
+.job__toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.js [data-acc-item]:not(.is-open) .acc-panel { display: none; }
 .job__org { font-size: 15px; color: var(--text-muted); }
 .job__org a { font-weight: 500; text-decoration: none; }
 .job__desc { margin-top: 6px; padding-left: 18px; font-size: 15px; color: var(--text-body); text-align: justify; }
@@ -322,8 +347,18 @@ a.tag:hover { color: inherit; filter: brightness(1.08); }
   .sidebar nav a { border-left: none; padding: 4px 0; }
   .contacts { flex-direction: row; flex-wrap: wrap; gap: 8px 16px; }
   main { padding-top: 32px; }
+  .facts div { margin-left: 0; }
+  .projects { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
 }
 @media (max-width: 520px) {
   .pub { flex-direction: column; }
   .section__title { font-size: 28px; }
+  .timeline { padding-left: 20px; }
+  .timeline__item::before { left: -27px; }
+  .intro p { text-align: left; }
+  .job__desc { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .job__toggle::after { transition: none; }
 }

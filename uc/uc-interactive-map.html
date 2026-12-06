@@ -20,7 +20,7 @@
   .step > p { color: var(--text-body); }
 
   /* Personas */
-  .personas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
+  .personas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; margin: 16px 0; }
   .persona { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
   .persona__avatar { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); color: #FFFFFF; margin-bottom: 10px; }
   .persona__name { font-weight: 600; }
@@ -37,18 +37,18 @@
   /* Figures */
   .fig { margin: 18px 0 8px; text-align: center; }
   .fig img, .fig video { max-width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); display: inline-block; }
-  .fig--md img { max-width: 560px; }
+  .fig--md img { max-width: min(560px, 100%); }
   .fig--row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   .fig--row img { width: 200px; }
   .fig figcaption, .fig-caption { margin-top: 8px; font-size: 14px; color: var(--text-muted); text-align: center; }
 
   /* Interaction metaphor cards */
-  .metaphors { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 20px; }
+  .metaphors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 20px; }
   .metaphor { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
   .metaphor__head { display: flex; gap: 16px; align-items: center; }
   .metaphor__head img { width: 120px; height: 90px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); flex-shrink: 0; }
   .metaphor__title { font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.25; }
-  .metaphor dl { display: grid; grid-template-columns: 120px 1fr; gap: 4px 10px; font-size: 15px; }
+  .metaphor dl { display: grid; grid-template-columns: minmax(90px, 120px) 1fr; gap: 4px 10px; font-size: 15px; }
   .metaphor dt { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--text-label); padding-top: 3px; }
   .metaphor ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
   .metaphor li { font-size: 15px; color: var(--text-body); padding: 8px 0; border-bottom: 1px solid var(--line); }
@@ -57,8 +57,19 @@
   /* Inspiration side-by-side */
   .inspo { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 36px; }
   .inspo img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); }
-  @media (max-width: 760px) { .inspo { grid-template-columns: 1fr; } }
+  .inspo--proto { margin-top: 10px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 2fr); align-items: flex-start; text-align: justify; }
+  .proto-fig { margin: 10px 0; }
+  .proto-fig img { width: 100%; max-width: min(265px, 100%); }
+  .inspo__aside { max-width: 500px; border-left: 1px solid #ccc; padding-left: 15px; }
+  .inspo__aside img { width: 100%; max-width: min(410px, 100%); border: none; }
+  @media (max-width: 760px) {
+    .inspo, .inspo--proto { grid-template-columns: 1fr; }
+    .inspo__aside { border-left: none; padding-left: 0; border-top: 1px solid #ccc; padding-top: 14px; }
+  }
 </style>
+<script>document.documentElement.classList.add('js');</script>
+<script src="../js/accordion.js" defer></script>
+<script src="../js/toc-rail.js" defer></script>
 </head>
 <body>
 
@@ -71,7 +82,7 @@
   </nav>
 </header>
 
-<main id="top">
+<main id="top" data-accordion>
 
   <section class="hero">
     <div class="wrap">
@@ -126,20 +137,13 @@
           </div>
         </div>
       </div>
-      <nav class="toc" aria-label="On this page">
-        <a href="#context">01 Problem</a>
-        <a href="#research">02 Research</a>
-        <a href="#design">03 Design</a>
-        <a href="#outcome">04 Outcome</a>
-        <a href="#reflection">05 Takeaways</a>
-      </nav>
     </div>
   </section>
 
-  <section id="context" class="section" aria-labelledby="h-context">
+  <section data-acc-item id="context" data-nav-label="Problem" class="section" aria-labelledby="h-context">
     <div class="wrap">
-      <p class="section__num">01</p>
-      <h2 id="h-context" class="section__title">Problem</h2>
+      <h2 id="h-context" class="section__title"><button class="section__toggle" type="button" aria-expanded="true" aria-controls="context-body"><span class="section__num">01</span><span class="section__label">Problem</span></button></h2>
+      <div class="section__body acc-panel" id="context-body">
       <p class="lede">We ran individual, story-based interviews with map app users, moving from a concrete memory to a broader reflection. Each interview opened with a specific anchor: <em>"When was the last time you used a map app?"</em>, asking what the experience was like and whether the app helped them reach their goal. From there, we broadened to general questions such as <em>"What features are missing from the map app you use?"</em> and <em>"How would that feature change your experience?"</em></p>
       <p class="lede lede--close">Comparing the interviews for recurring topics, one problem stood out: existing map apps offer no way to customize or personalize location sharing within a private, close-knit group. This gap covered two distinct needs:</p>
       <div class="cards cards--wide">
@@ -155,12 +159,13 @@
         </div>
       </div>
     </div>
+    </div>
   </section>
 
-  <section id="research" class="section section--band" aria-labelledby="h-research">
+  <section data-acc-item id="research" data-nav-label="Research" class="section section--band" aria-labelledby="h-research">
     <div class="wrap">
-      <p class="section__num">02</p>
-      <h2 id="h-research" class="section__title">Research Approach</h2>
+      <h2 id="h-research" class="section__title"><button class="section__toggle" type="button" aria-expanded="true" aria-controls="research-body"><span class="section__num">02</span><span class="section__label">Research Approach</span></button></h2>
+      <div class="section__body acc-panel" id="research-body">
       <p class="lede">The course followed a <strong>generative and iterative design process</strong> with three rules: think from users' perspective, focus on interaction, and keep a fast and active design process (i.e., avoid analysis paralysis). In practice, we had three days to sketch, prototype and validate a first concept, followed by a round of critique and rebuild before the final design.</p>
 
       <div class="step">
@@ -229,31 +234,32 @@
         </figure>
       </div>
     </div>
+    </div>
   </section>
 
-  <section id="design" class="section section--band" aria-labelledby="h-design">
+  <section data-acc-item id="design" data-nav-label="Implementation & Design" class="section section--band" aria-labelledby="h-design">
     <div class="wrap">
-      <p class="section__num">03</p>
-      <h2 id="h-design" class="section__title">Design: From a Family Clock to Privacy-aware Groups</h2>
+      <h2 id="h-design" class="section__title"><button class="section__toggle" type="button" aria-expanded="true" aria-controls="design-body"><span class="section__num">03</span><span class="section__label">Design: From a Family Clock to Privacy-aware Groups</span></button></h2>
+      <div class="section__body acc-panel" id="design-body">
 
       <p class="largeyebrow">Prototype #1: The family clock</p>
-      <div class="inspo" style="margin-top:10px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 2fr); align-items: flex-start; text-align: justify;">
+      <div class="inspo inspo--proto">
         <div>
           <p>Our first concept came straight from the interviews: a family clock showing each member location (home, at work, out) at a given time of day, readable in a glance.</p>
-          <figure class="fig fig--md" style="margin: 10px 0px;">
-            <img style="max-width: 265px;" src="../resource/portfolio/map/summary-pic.jfif" alt="Sketch of the first concept: four location-sharing groups, with the family group shown as a clock" loading="lazy">
+          <figure class="fig fig--md proto-fig">
+            <img src="../resource/portfolio/map/summary-pic.jfif" alt="Sketch of the first concept: four location-sharing groups, with the family group shown as a clock" loading="lazy">
             <figcaption>Fig. 3 Initial concept: four location-sharing groups, with the family group shown as a clock of members' locations.</figcaption>
           </figure>
         </div>
 
-        <div style="max-width: 500px; border-left: 1px solid #ccc; padding-left: 15px;">
+        <div class="inspo__aside">
           <div>
             <p class="eyebrow">Inspiration</p>
             <p>During brainstorming, we looked for existing objects that already solved a version of our problem: showing several people's status at a glance.
               The reference that stuck was a fictional clock, inspired by <b>the <i>Weasley</i> clock</b>, whose hands don't tell the time, but point to where each family member is: Home, School, Work, Lost.
               That "one glance, nothing to interpret" quality is what prototype #1 was built to preserve.</p>
           </div>
-          <img style="max-width: 410px;" src="../resource/portfolio/map/Weasley_clock.webp" alt="Family clock with hands pointing to each member's location" loading="lazy">
+          <img src="../resource/portfolio/map/Weasley_clock.webp" alt="Family clock with hands pointing to each member's location" loading="lazy">
         </div>
       </div>
 
@@ -322,12 +328,13 @@
         </div>
       </div>
     </div>
+    </div>
   </section>
 
-  <section id="outcome" class="section" aria-labelledby="h-outcome">
+  <section data-acc-item id="outcome" data-nav-label="Outcome" class="section" aria-labelledby="h-outcome">
     <div class="wrap">
-      <p class="section__num">04</p>
-      <h2 id="h-outcome" class="section__title section__title--spaced">Outcome</h2>
+      <h2 id="h-outcome" class="section__title section__title--spaced"><button class="section__toggle" type="button" aria-expanded="true" aria-controls="outcome-body"><span class="section__num">04</span><span class="section__label">Outcome</span></button></h2>
+      <div class="section__body acc-panel" id="outcome-body">
       <div class="stats">
         <div class="stat">
           <p class="stat__title"><i class="fa-solid fa-people-group"></i> Smaller groups</p>
@@ -347,24 +354,26 @@
       </div>
       <p class="body-note">--> We built a second, <b>video prototype</b> that demonstrates the final features across all three scenarios.</p>
       <figure class="fig">
-        <video width="620" controls preload="metadata">
+        <video controls preload="metadata">
           <source src="../resource/portfolio/map/Interactive Map Video PROTO.mp4" type="video/mp4">
           Your browser does not support the video tag.
         </video>
         <figcaption>Video prototype of the family-aware locator.</figcaption>
       </figure>
     </div>
+    </div>
   </section>
 
-  <section id="reflection" class="section section--tight-top" aria-labelledby="h-reflection">
+  <section data-acc-item id="reflection" data-nav-label="Takeaways" class="section section--tight-top" aria-labelledby="h-reflection">
     <div class="wrap">
-      <p class="section__num">05</p>
-      <h2 id="h-reflection" class="section__title">Takeaways</h2>
+      <h2 id="h-reflection" class="section__title"><button class="section__toggle" type="button" aria-expanded="true" aria-controls="reflection-body"><span class="section__num">05</span><span class="section__label">Takeaways</span></button></h2>
+      <div class="section__body acc-panel" id="reflection-body">
       <div>
         <p><b>--></b> Privacy wasn't a constraint we designed around from the start: the course's mandatory redesign cycle made us confront it. Prototype #1 answered the interview requests literally (see everyone, all the time), and only the breakdown analysis revealed how uncomfortable that felt in practice.</p>
         <p><b>--></b> Each fix in prototype #2 (smaller groups, passive-only tracking, color-coding) traded a bit of the original concept's simplicity for something that felt like <b>being cared for rather than watched</b>.</p>
         <p><b>--></b> Physical metaphors did more work than expected: framing group edits as chemistry and route edits as rope handling made a technical data model (nested groups, shared links, geofenced zones) explainable without a single settings menu.</p>
       </div>
+    </div>
     </div>
   </section>
 

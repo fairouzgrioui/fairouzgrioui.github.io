@@ -9,6 +9,9 @@
 <script src="https://kit.fontawesome.com/aacbc35144.js" crossorigin="anonymous"></script>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/case-study.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="../js/accordion.js" defer></script>
+<script src="../js/toc-rail.js" defer></script>
 </head>
 <body>
 
@@ -21,7 +24,7 @@
   </nav>
 </header>
 
-<main id="top">
+<main id="top" data-accordion>
 
   <section class="hero">
     <div class="wrap">
@@ -94,21 +97,13 @@
           </div>
         </div>
       </div>
-      <nav class="toc" aria-label="On this page">
-        <a href="#context">01 Problem</a>
-        <a href="#research">02 Research</a>
-
-        <a href="#design">03 Implementation & Design</a>
-        <a href="#outcome">04 Outcome</a>
-        <a href="#reflection">05 Takeaways</a>
-      </nav>
     </div>
   </section>
 
-  <section id="context" class="section" aria-labelledby="h-context">
+  <section data-acc-item id="context" data-nav-label="Problem" class="section" aria-labelledby="h-context">
     <div class="wrap">
-      <p class="section__num">01</p>
-      <h2 id="h-context" class="section__title">Problem</h2>
+      <h2 id="h-context" class="section__title"><button class="section__toggle" type="button" aria-expanded="true" aria-controls="context-body"><span class="section__num">01</span><span class="section__label">Problem</span></button></h2>
+      <div class="section__body acc-panel" id="context-body">
       <p class="lede">After a wrist injury or surgery, most rehabilitation happens at home. Patients repeat prescribed <strong>Range Of Motion (ROM)</strong> exercises without a therapist watching and without a measuring tool such as a <a href="https://en.wikipedia.org/wiki/Goniometer#Rehabilitative_therapy">goniometer</a>, so they can't tell how far they actually moved or whether they reached their target.</p>
       <div class="cards cards--wide">
         <div class="card">
@@ -124,52 +119,63 @@
       </div>
 
     </div>
-  </section>
-
-  <section id="research" class="section section--band" aria-labelledby="h-research">
-    <div class="wrap">
-      <p class="section__num">02</p>
-      <h2 id="h-research" class="section__title">Research approach</h2>
-      <p class="lede">We worked iteratively over two pilot studies with healthy participants performing wrist Range Of Motion (ROM) exercises (five repetitions per exercise), to check usability and workload before any clinical testing.</p>
-      <div class="oneimgframe">
-        <img src="../resource/portfolio/wrist-rehab/ROM.jpg">
-        <figcaption>Range Of Motion (ROM) exercises</figcaption>
-      </div>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr><th scope="col">Study</th><th scope="col">Participants</th><th scope="col">Conditions</th><th scope="col">Measures</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Pilot 1 (lab)</td><td>10 healthy adults</td><td><b>standalone smartwatch</b> vs. <b>smartwatch + mirrored visualizations on smartphone</b></td><td>SUS, NASA-TLX, preference and qualitative feedback</td></tr>
-            <tr><td>Pilot 2 (lab)</td><td>12 healthy adults</td><td><b>standalone smartwatch</b> vs. <b>smartwatch + situated</b> vs. <b>heads-up AR visualizations</b></td><td>SUS, NASA-TLX, preference and qualitative feedback</td></tr>
-          </tbody>
-        </table>
-      </div>
-
     </div>
   </section>
 
-  <section id="design" class="section section--band" aria-labelledby="h-design">
+  <section data-acc-item id="research" data-nav-label="Research" class="section section--band" aria-labelledby="h-research">
     <div class="wrap">
-      <p class="section__num">03</p>
-      <h2 id="h-design" class="section__title">Implementation: One smartwatch and four display alternatives</h2>
+      <h2 id="h-research" class="section__title"><button class="section__toggle" type="button" aria-expanded="true" aria-controls="research-body"><span class="section__num">02</span><span class="section__label">Research approach</span></button></h2>
+      <div class="section__body acc-panel" id="research-body">
+      <p class="lede">We worked iteratively over two pilot studies with healthy participants performing wrist Range Of Motion (ROM) exercises (five repetitions per exercise), to check usability and workload before any clinical testing.</p>
+      <div class="research-split">
+        <figure class="oneimgframe">
+          <img src="../resource/portfolio/wrist-rehab/ROM.jpg" alt="Wrist range of motion exercises: flexion, extension, pronation, supination">
+        <figcaption>Range Of Motion (ROM) exercises</figcaption>
+        </figure>
+        <div class="study-grid">
+          <article class="study-card">
+            <p class="study-card__title"><span>01</span>Pilot 1 · lab</p>
+            <dl>
+              <div><dt>Participants</dt><dd>10 healthy adults</dd></div>
+              <div><dt>Conditions</dt><dd><b>standalone smartwatch</b> vs. <b>smartwatch + mirrored visualizations on smartphone</b></dd></div>
+              <div><dt>Measures</dt><dd>SUS, NASA-TLX, preference and qualitative feedback</dd></div>
+            </dl>
+          </article>
+          <article class="study-card">
+            <p class="study-card__title"><span>02</span>Pilot 2 · lab</p>
+            <dl>
+              <div><dt>Participants</dt><dd>12 healthy adults</dd></div>
+              <div><dt>Conditions</dt><dd><b>standalone smartwatch</b> vs. <b>smartwatch + situated</b> vs. <b>heads-up AR visualizations</b></dd></div>
+              <div><dt>Measures</dt><dd>SUS, NASA-TLX, preference and qualitative feedback</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section data-acc-item id="design" data-nav-label="Implementation & Design" class="section section--band" aria-labelledby="h-design">
+    <div class="wrap">
+      <h2 id="h-design" class="section__title"><button class="section__toggle" type="button" aria-expanded="true" aria-controls="design-body"><span class="section__num">03</span><span class="section__label">Implementation: One smartwatch and four display alternatives</span></button></h2>
+      <div class="section__body acc-panel" id="design-body">
 
       <p class="largeyebrow">Implementation</p>
       <p>In addition to measuring the wrist rotation angle with its embedded inertial measurement unit (IMU), the smartwatch shows real-time and historical visualizations at the same time, so that performance can also be analyzed after the session.</p>
 
       <div class="round-wrap">
-        <div class="col" style="background-color: #d3deee; padding: 10px 15px 0px 10px;">
+        <div class="col col--blue">
           <div class="hug hug-left"></div>
           <p>On the left side of the screen, two combined charts summarize the session history, one for each direction of rotation (in <span style="color: #3478d4;">blue</span> and <span style="color: #ad800e;">yellow</span>). In each chart, the bars show the ROM reached in each repetition (the figure shows five repetitions per direction). The overlaid line plots show the angular velocity of the back-and-forth movements (in <span style="color: #1E8A3C;">green</span> and <span style="color: #B53CCB;">pink</span>).</p>
         </div>
 
-        <div class="col" style="background-color: #eedeb8; padding: 10px 10px 0px 15px;">
+        <div class="col col--yellow">
           <div class="hug hug-right"></div>
           <p>On the right side, a radial gauge split into two halves shows, with a <span style="color: #D26569;">red</span> progress bar, the current wrist angle in both directions (in <span style="color: #3478d4;">blue</span> and <span style="color: #ad800e;">yellow</span>) of each rotation axis (<i>x-</i>, <i>y-</i>, and <i>z-axis</i>). The two halves meet at (0°) corresponding to the initial posture angle. When the user reaches the maximum range of motion (ROM), the smartwatch gives vibrotactile feedback.</p>
         </div>
 
-        <img style="padding: 5px 0px; border: 2px solid #a6a3c9; border-radius: 50%;" class="center-img" src="../resource/portfolio/wrist-rehab/sw-rehab-vector.png"
+        <img class="center-img watch-ring" src="../resource/portfolio/wrist-rehab/sw-rehab-vector.png"
             alt="Smartwatch app showing range-of-motion bar chart and radial wrist-angle gauge" loading="lazy">
       </div>
 
@@ -213,12 +219,13 @@
         </div>
       </div>
     </div>
+    </div>
   </section>
 
-  <section id="outcome" class="section" aria-labelledby="h-outcome">
+  <section data-acc-item id="outcome" data-nav-label="Outcome" class="section" aria-labelledby="h-outcome">
     <div class="wrap">
-      <p class="section__num">04</p>
-      <h2 id="h-outcome" class="section__title section__title--spaced">Outcome</h2>
+      <h2 id="h-outcome" class="section__title section__title--spaced"><button class="section__toggle" type="button" aria-expanded="true" aria-controls="outcome-body"><span class="section__num">04</span><span class="section__label">Outcome</span></button></h2>
+      <div class="section__body acc-panel" id="outcome-body">
       <div class="stats">
         <div class="stat">
           <p class="stat__title"><i class="fa-regular fa-clock"></i>Standalone Smartwatch</p>
@@ -238,18 +245,20 @@
       </div>
       <p class="body-note">--> The <b>Task Load</b>, both physically and mentally was in general low (<=2.5 and <=5.5/20, respectively) and the performance was always high (between 18 and 19/20) for all conditions. The difference between the conditions was minimal; with the <b>Heads-up</b> AR condition ranking first and the <b>Situated</b> AR condition last. The problems with the latter condition mainly came from the restricted field of view of the HoloLens, combined with the low placement of the AR overlay.</p>
     </div>
+    </div>
   </section>
 
-  <section id="reflection" class="section section--tight-top" aria-labelledby="h-reflection">
+  <section data-acc-item id="reflection" data-nav-label="Takeaways" class="section section--tight-top" aria-labelledby="h-reflection">
     <div class="wrap">
-      <p class="section__num">05</p>
-      <h2 id="h-reflection" class="section__title">Takeaways</h2>
+      <h2 id="h-reflection" class="section__title"><button class="section__toggle" type="button" aria-expanded="true" aria-controls="reflection-body"><span class="section__num">05</span><span class="section__label">Takeaways</span></button></h2>
+      <div class="section__body acc-panel" id="reflection-body">
       <div>
 
         <p><b>--></b> The <i class="fa-regular fa-clock"></i> <b>smartwatch</b> minimalism and standalone setting retains value for practical home-use scenarios.</p>
         <p><b>--></b> Secondary displays with fixed placement, such as a <i class="fa-solid fa-mobile-screen"></i> <b>smartphone</b> or <i class="fa-solid fa-vr-cardboard"></i> <b>heads-up</b> AR visualizations can be helpful to overcome the occasional screen occlusion problem and improve the overall user experience.</p>
         <p><b>--></b> The visibility and perceptual stability of the visualizations with the <i class="fa-solid fa-vr-cardboard"></i> <b>situated</b> AR visualizations (anchored to the body) can be improved by using different HMDs with wider field of view and by exploring more comfortable placement of the AR visualizations.</p>
       </div>
+    </div>
     </div>
   </section>
 

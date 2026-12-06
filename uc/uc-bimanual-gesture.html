@@ -15,14 +15,14 @@
   /* Figures */
   .fig { margin: 18px 0 8px; text-align: center; }
   .fig img { max-width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); display: inline-block; }
-  .fig--md img { max-width: 720px; }
+  .fig--md img { max-width: min(720px, 100%); }
   .fig figcaption { margin-top: 8px; font-size: 14px; color: var(--text-muted); text-align: center; }
-  .fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 18px 0 8px; align-items: start; }
+  .fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin: 18px 0 8px; align-items: start; }
   .fig-grid .fig { margin: 0; }
 
   /* Hypothesis quote */
   .hypothesis { margin: 24px 0 0; padding: 18px 22px; background: var(--tint); border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; }
-  .hypothesis p { font-family: var(--font-display); font-size: 20px; font-style: italic; line-height: 1.4; color: var(--text); }
+  .hypothesis p { font-family: var(--font-display); font-size: clamp(17px, 2.4vw, 20px); font-style: italic; line-height: 1.4; color: var(--text); }
 
   /* Levels */
   .levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
@@ -32,7 +32,7 @@
   @media (max-width: 600px) { .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   /* Sequential vs overlapping execution */
-  .exec { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 18px 0; }
+  .exec { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin: 18px 0; }
   .exec__box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
   .exec__label { font-family: var(--font-mono); font-size: 13px; color: var(--text-label); margin-bottom: 10px; }
   .exec__track { position: relative; height: 64px; }
@@ -49,9 +49,26 @@
   .numbered__item h3 { font-family: var(--font-body); font-size: 17px; font-weight: 600; margin-bottom: 4px; }
   .numbered__item p { font-size: 15px; color: var(--text-body); }
 
+  /* Figure sizes */
+  .fig--wide img { max-width: min(930px, 100%); width: 100%; border: none; }
+  .fig--sm img { max-width: min(450px, 100%); width: 100%; }
+  .fig--sm img.fig__gif { width: auto; max-width: 100%; max-height: 349px; border-radius: 5%; }
+  .fig img.no-frame { border: none; }
+  .inline-icon { height: 25px; vertical-align: middle; }
+  .levels { max-width: 900px; margin: 14px auto; }
+
+  /* Text with a small image next to it */
+  .with-thumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+  .with-thumb p { flex: 1 1 260px; }
+  .thumb { height: 75px; border-radius: 7%; border: 1px solid #ccc; }
+
   /* Quotes */
-  .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 14px; }
+  .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; margin-top: 14px; }
+  .plain-list { margin: 0; padding-left: 20px; color: var(--text-body); }
 </style>
+<script>document.documentElement.classList.add('js');</script>
+<script src="../js/accordion.js" defer></script>
+<script src="../js/toc-rail.js" defer></script>
 </head>
 <body>
 
@@ -64,7 +81,7 @@
   </nav>
 </header>
 
-<main id="top">
+<main id="top" data-accordion>
 
   <section class="hero">
     <div class="wrap">
@@ -144,20 +161,13 @@
           </div>
         </div>
       </div>
-      <nav class="toc" aria-label="On this page">
-        <a href="#context">01 Problem</a>
-        <a href="#research">02 Research</a>
-        <a href="#design">03 Game Design</a>
-        <a href="#outcome">04 Outcome</a>
-        <a href="#reflection">05 Takeaways</a>
-      </nav>
     </div>
   </section>
 
-  <section id="context" class="section" aria-labelledby="h-context">
+  <section data-acc-item id="context" data-nav-label="Problem" class="section" aria-labelledby="h-context">
     <div class="wrap">
-      <p class="section__num">01</p>
-      <h2 id="h-context" class="section__title">Problem</h2>
+      <h2 id="h-context" class="section__title"><button class="section__toggle" type="button" aria-expanded="true" aria-controls="context-body"><span class="section__num">01</span><span class="section__label">Problem</span></button></h2>
+      <div class="section__body acc-panel" id="context-body">
       <p class="lede">We use both hands together all the time: typing on a phone or playing an instrument such as drums or a piano. With practice, sequences of movements change. Take the task of linking a set of ordered points: a novice draws <b>straight, segmented lines</b>, stopping at each point. An expert draws <b>curved, fluent lines</b>, and faster, because each movement already anticipates the next one.</p>
       <figure class="fig fig--md">
         <img src="../resource/portfolio/bimanual/line-novice.png" alt="An expert's fluent curve through five points, with overlapping segments" loading="lazy">
@@ -182,12 +192,13 @@
         <p>“Through repeated executions of the proposed bimanual sequences, an evolution in task completion time and in the fluency of the gesture sequences will be observed.”</p>
       </div>
     </div>
+    </div>
   </section>
 
-  <section id="research" class="section section--band" aria-labelledby="h-research">
+  <section data-acc-item id="research" data-nav-label="Research" class="section section--band" aria-labelledby="h-research">
     <div class="wrap">
-      <p class="section__num">02</p>
-      <h2 id="h-research" class="section__title">Research Approach</h2>
+      <h2 id="h-research" class="section__title"><button class="section__toggle" type="button" aria-expanded="true" aria-controls="research-body"><span class="section__num">02</span><span class="section__label">Research Approach</span></button></h2>
+      <div class="section__body acc-panel" id="research-body">
       <p class="lede">I grounded the task design in motor learning theory: Fitts and Posner's stages of skill learning (cognitive, associative, autonomous)
         and the <b>principles of motor learning</b>, which highlight two levers: the <b>structure of practice</b> (how much, how often, how complex) and the <b>nature of feedback</b> (e.g., haptic and audio).
         The study then ran in two steps: a pilot to tune the game, and an exploratory within-subject experiment.</p>
@@ -219,16 +230,16 @@
           <span class="numbered__mark">04</span>
           <div>
             <h3>Common starting point</h3>
-            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
-              <p style="width: 750px;">All sequences start from a common origin departure point marked by two stickers on the trackpad.</p>
-              <img style="height: 75px; margin: -41px 0px -40px 170px; border-radius: 7%; border: 1px solid #ccc;" src="../resource/portfolio/bimanual/trackpad.png"/>
+            <div class="with-thumb">
+              <p>All sequences start from a common origin departure point marked by two stickers on the trackpad.</p>
+              <img class="thumb" src="../resource/portfolio/bimanual/trackpad.png" alt="Trackpad with two colored finger stickers"/>
             </div>
           </div>
         </div>
       </div>
 
-      <figure class="fig fig--md">
-        <img style="border: none; max-width: 930px;" src="../resource/portfolio/bimanual/designs.png" alt="Grid of the eight game screens: two sequences for each of the four levels" loading="lazy">
+      <figure class="fig fig--wide">
+        <img src="../resource/portfolio/bimanual/designs.png" alt="Grid of the eight game screens: two sequences for each of the four levels" loading="lazy">
         <figcaption>Fig 2. Experiment gesture sequences: two sequences for each of the four transformation combination levels (T: Translation, R: Rotation, S: Scale).</figcaption>
       </figure>
 
@@ -238,54 +249,47 @@
       <p>--> Some participants wished for fewer repetitions; others were ready to play more than 30 times per level.</p>
       <p>--> Fatigue stayed low until the third level, where a short break was enough to continue.</p>
       <p style="margin-top: 10px;">Actions based on the gathered feedback:</p>
-      <ul style="margin: 0px 0 0; padding-left: 20px; color: var(--text-body);">
+      <ul class="plain-list">
         <li>Doubled the training session from 5 to 10 repetitions per gesture sequence.</li>
         <li>Made the targets reported as hard to reach more accessible.</li>
-        <li>Replaced a global 20-second timer (which participants ignored) with a <b>3-second timer</b> <img style="height: 25px;" src="../resource/portfolio/bimanual/3-s-timer.png"/> on each target.
+        <li>Replaced a global 20-second timer (which participants ignored) with a <b>3-second timer</b> <img class="inline-icon" src="../resource/portfolio/bimanual/3-s-timer.png" alt="3-second timer"/> on each target.
           <br>This kept people moving fast and reduced noisy back-and-forth movements in the data.</li>
       </ul>
 
       <br>
       <p class="largeyebrow">Experiment</p>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr><th scope="col">Participants</th><th scope="col">Study Design</th><th scope="col">Measures</th><th scope="col">Analysis</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>8 participants</td>
-              <td>within-subject: 2 sequences × 4 levels × 30 repetitions = <b>240 tasks</b>, after a training session</td>
-              <td>task completion time; finger positions and pressure; object position, rotation and scale; velocity; motivation and fatigue questionnaire after each session</td>
-              <td>two-way ANOVA with Tukey post-hoc tests; paired t-tests comparing the first 10 and last 10 trials</td>
-            </tr>
-          </tbody>
-        </table>
+      <dl class="study-facts">
+        <div><dt>Participants</dt><dd>8 participants</dd></div>
+        <div><dt>Study design</dt><dd>within-subject: 2 sequences × 4 levels × 30 repetitions = <b>240 tasks</b>, after a training session</dd></div>
+        <div><dt>Measures</dt><dd>task completion time; finger positions and pressure; object position, rotation and scale; velocity; motivation and fatigue questionnaire after each session</dd></div>
+        <div><dt>Analysis</dt><dd>two-way ANOVA with Tukey post-hoc tests; paired t-tests comparing the first 10 and last 10 trials</dd></div>
+      </dl>
+
       </div>
 
     </div>
   </section>
 
-  <section id="design" class="section section--band" aria-labelledby="h-design">
+  <section data-acc-item id="design" data-nav-label="Implementation & Design" class="section section--band" aria-labelledby="h-design">
     <div class="wrap">
-      <p class="section__num">03</p>
-      <h2 id="h-design" class="section__title">Game Design: A Manipulation and Matching Game in Space</h2>
+      <h2 id="h-design" class="section__title"><button class="section__toggle" type="button" aria-expanded="true" aria-controls="design-body"><span class="section__num">03</span><span class="section__label">Game Design: A Manipulation and Matching Game in Space</span></button></h2>
+      <div class="section__body acc-panel" id="design-body">
 
       <p class="largeyebrow">Gameplay</p>
       <p>Participants move a virtual object onto a sequence of targets, as accurately and as fast as possible, with one finger of each hand: <b>translation</b> (T), <b>rotation</b> (R) and <b>scaling</b> (S). Each level adds a transformation to combine:</p>
-      <div class="levels" style="margin: 14px 111px;">
+      <div class="levels">
         <div class="level"><b>T</b><span>Level 1: translation</span></div>
         <div class="level"><b>T-R</b><span>Level 2: + rotation</span></div>
         <div class="level"><b>T-S</b><span>Level 3: + scaling</span></div>
         <div class="level"><b>T-R-S</b><span>Level 4: all three</span></div>
       </div>
       <div class="fig-grid">
-        <figure class="fig">
-          <img style="max-width: 450px; margin-left: 112px;" src="../resource/portfolio/bimanual/rst-gestures.png" alt="Illustrations of rotation, scaling and translation with two fingers" loading="lazy">
+        <figure class="fig fig--sm">
+          <img src="../resource/portfolio/bimanual/rst-gestures.png" alt="Illustrations of rotation, scaling and translation with two fingers" loading="lazy">
           <figcaption>Fig 3. The three basic bimanual gestures.</figcaption>
         </figure>
-        <figure class="fig">
-          <img style="max-width: 450px; margin-right: 112px;" src="../resource/portfolio/bimanual/serious-game.png" alt="Game object being matched to a sequence of targets" loading="lazy">
+        <figure class="fig fig--sm">
+          <img src="../resource/portfolio/bimanual/serious-game.png" alt="Game object being matched to a sequence of targets" loading="lazy">
           <figcaption>Fig 4. Matching the object to a sequence of targets.</figcaption>
         </figure>
       </div>
@@ -318,12 +322,12 @@
       <p>The manipulated object is represented with a "rifle sight" with an empty center, so the target stays visible underneath when the two overlap.
         The border is transparent and follows the same color code as the targets.</p>
       <div class="fig-grid">
-        <figure style="margin-left: 200px; width: 443px;">
-          <img style="border-radius: 5%;" src="../resource/portfolio/bimanual/game-states.png" alt="Target states and the rifle-sight object in the game scene" loading="lazy">
+        <figure class="fig fig--sm">
+          <img src="../resource/portfolio/bimanual/game-states.png" alt="Target states and the rifle-sight object in the game scene" loading="lazy">
           <figcaption>Fig 5. Top: reachable target, unreachable target, active target with timer and the manipulated object. Bottom: a player reaching the first target.</figcaption>
         </figure>
-        <figure style="margin-left: 80px;">
-          <img style="height: 349px; border-radius: 5%;" src="../resource/portfolio/bimanual/video.gif"/>
+        <figure class="fig fig--sm">
+          <img class="fig__gif" src="../resource/portfolio/bimanual/video.gif" alt="A participant playing the game on the trackpad" loading="lazy"/>
           <figcaption>Fig 6. A participant playing the game</figcaption>
         </figure>
       </div>
@@ -341,16 +345,17 @@
         As coarticulation grows, adjacent strokes overlap, we expect <b>fewer minima</b> with <b>higher values</b> as the object no longer comes to a full stop.</p>
 
       <figure class="fig fig--md">
-        <img style="border: none;" src="../resource/portfolio/bimanual/velocity-example.png" alt="Velocity curves of trials 1, 16 and 30 for one participant, with local minima marked" loading="lazy">
+        <img class="no-frame" src="../resource/portfolio/bimanual/velocity-example.png" alt="Velocity curves of trials 1, 16 and 30 for one participant, with local minima marked" loading="lazy">
         <figcaption>Fig 7. One participant's object velocity in trials 1, 16 and 30 of the same sequence. <br>Trial 1 has 6 low minima; trials 16 and 30 are shorter, with only 3 higher minima.</figcaption>
       </figure>
+      </div>
     </div>
   </section>
 
-  <section id="outcome" class="section" aria-labelledby="h-outcome">
+  <section data-acc-item id="outcome" data-nav-label="Outcome" class="section" aria-labelledby="h-outcome">
     <div class="wrap">
-      <p class="section__num">04</p>
-      <h2 id="h-outcome" class="section__title section__title--spaced">Outcome</h2>
+      <h2 id="h-outcome" class="section__title section__title--spaced"><button class="section__toggle" type="button" aria-expanded="true" aria-controls="outcome-body"><span class="section__num">04</span><span class="section__label">Outcome</span></button></h2>
+      <div class="section__body acc-panel" id="outcome-body">
       <div class="stats">
         <div class="stat">
           <p class="stat__title"><i class="fa-solid fa-stopwatch"></i> Faster</p>
@@ -398,17 +403,19 @@
           <footer>— Participant</footer>
         </blockquote>
       </div>
+      </div>
     </div>
   </section>
 
-  <section id="reflection" class="section section--tight-top" aria-labelledby="h-reflection">
+  <section data-acc-item id="reflection" data-nav-label="Takeaways" class="section section--tight-top" aria-labelledby="h-reflection">
     <div class="wrap">
-      <p class="section__num">05</p>
-      <h2 id="h-reflection" class="section__title">Takeaways</h2>
+      <h2 id="h-reflection" class="section__title"><button class="section__toggle" type="button" aria-expanded="true" aria-controls="reflection-body"><span class="section__num">05</span><span class="section__label">Takeaways</span></button></h2>
+      <div class="section__body acc-panel" id="reflection-body">
       <div>
         <p><b>--></b> Repeating bimanual sequences made people faster and more fluent: the preliminary results support the hypothesis, even with a small sample.</p>
         <p><b>--></b> Learning was <b>not only motor</b>: people also planned, anticipated and invented strategies that made their gestures more fluent.</p>
         <p><b>--></b> Turning a repetitive study task into a <b>serious game</b> kept participants engaged over 240 trials.</p>
+      </div>
       </div>
     </div>
   </section>

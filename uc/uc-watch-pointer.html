@@ -25,6 +25,11 @@
   .tct__bar--bags { background: #527FA6; }
   .tct__val { font-family: var(--font-mono); font-size: 13px; }
   .tct figcaption { margin-top: 8px; font-size: 14px; color: var(--text-muted); }
+  @media (max-width: 600px) {
+    .tct { padding: 14px; }
+    .tct__group { grid-template-columns: 1fr; }
+    .tct__label { grid-row: auto; }
+  }
 
   /* Ratings heat-map table (median Likert ratings, 1–5) */
   .ratings { width: 100%; min-width: 0; border-collapse: collapse; font-size: 15px; text-align: center; }
@@ -43,6 +48,9 @@
   .scale span.chip { width: 14px; text-align: center; font-family: var(--font-mono); border-radius: 2px; display: inline-block; margin-right: 2px;}
 
 </style>
+<script>document.documentElement.classList.add('js');</script>
+<script src="../js/accordion.js" defer></script>
+<script src="../js/toc-rail.js" defer></script>
 </head>
 <body>
 
@@ -55,7 +63,7 @@
   </nav>
 </header>
 
-<main id="top">
+<main id="top" data-accordion>
 
   <section class="hero">
     <div class="wrap">
@@ -115,22 +123,14 @@
             </div>
           </div>
         </div>
-
       </div>
-      <nav class="toc" aria-label="On this page">
-        <a href="#context">01 Problem</a>
-        <a href="#research">02 Research</a>
-        <a href="#design">03 Implementation & Design</a>
-        <a href="#outcome">04 Outcome</a>
-        <a href="#reflection">05 Takeaways</a>
-      </nav>
     </div>
   </section>
 
-  <section id="context" class="section" aria-labelledby="h-context">
+  <section data-acc-item id="context" data-nav-label="Problem" class="section" aria-labelledby="h-context">
     <div class="wrap">
-      <p class="section__num">01</p>
-      <h2 id="h-context" class="section__title">Problem</h2>
+      <h2 id="h-context" class="section__title"><button class="section__toggle" type="button" aria-expanded="true" aria-controls="context-body"><span class="section__num">01</span><span class="section__label">Problem</span></button></h2>
+      <div class="section__body acc-panel" id="context-body">
       <p class="lede">Touch remains the standard way to use a smartwatch, but it comes with known issues: the finger <strong>occludes</strong> the small screen, selection is <strong>less accurate</strong>, and it takes <strong>both hands</strong>.
         On the move, this gets more inconvenient. Prior work moved touch to the <strong>bezel</strong>, added a <strong>magnified callout</strong>, or used a <strong>fine-tip stylus</strong>, but all still need the other hand.</p>
       <div class="cards cards--wide">
@@ -148,41 +148,28 @@
         </div>
       </div>
     </div>
-  </section>
-
-  <section id="research" class="section section--band" aria-labelledby="h-research">
-    <div class="wrap">
-      <p class="section__num">02</p>
-      <h2 id="h-research" class="section__title">Research Approach</h2>
-      <p class="lede">An exploratory, within-subject lab study: every participant performed six interaction tasks under three conditions. The order was counterbalanced with a 3×3 Latin square, and a training phase came first.</p>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr><th scope="col">Participants</th><th scope="col">Tasks</th><th scope="col">Conditions</th><th scope="col">Measures</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>15 participants </td>
-              <td>(1) <b>hover</b> &amp; (2) <b>select</b> on charts, (3) <b>pan</b> &amp; (4) <b>zoom</b> a map, (5) <b>scroll</b> &amp; (6) <b>navigate</b> a list</td>
-              <td><i class="fa-solid fa-person"></i><b>standing</b> vs. <i class="fa-solid fa-person-walking"></i><b>walking</b> vs. <i class="fa-solid fa-person-walking"></i><b>walking + <i class="fa-solid fa-bag-shopping"></i>carrying bags</b></td>
-              <td>task completion time, Likert-scale ratings: liking, helpfulness, mental and physical load, and qualitative feedback</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="sideinfo sideinfo--small">
-        <p class="bulletpoint"><i class="fa-solid fa-person"></i> <strong class="dark">Standing.</strong> Free hands, no movement: the baseline.</p>
-        <p class="bulletpoint"><i class="fa-solid fa-person-walking"></i> <strong class="dark">Walking.</strong> Normal pace, along a continuous circular path.</p>
-        <p class="bulletpoint"><i class="fa-solid fa-person-walking"></i><i class="fa-solid fa-bag-shopping"></i> <strong class="dark">Walking with busy hands.</strong> Walking while carrying two bags of 1.6 kg each.</p>
-      </div>
-
     </div>
   </section>
 
-  <section id="design" class="section section--band" aria-labelledby="h-design">
+  <section data-acc-item id="research" data-nav-label="Research" class="section section--band" aria-labelledby="h-research">
     <div class="wrap">
-      <p class="section__num">03</p>
-      <h2 id="h-design" class="section__title">Implementation &amp; Interaction Design</h2>
+      <h2 id="h-research" class="section__title"><button class="section__toggle" type="button" aria-expanded="true" aria-controls="research-body"><span class="section__num">02</span><span class="section__label">Research Approach</span></button></h2>
+      <div class="section__body acc-panel" id="research-body">
+      <p class="lede">An exploratory, within-subject lab study: every participant performed six interaction tasks under three conditions. The order was counterbalanced with a 3×3 Latin square, and a training phase came first.</p>
+      <dl class="study-facts">
+        <div><dt>Participants</dt><dd>15 participants</dd></div>
+        <div><dt>Tasks</dt><dd>(1) <b>hover</b> &amp; (2) <b>select</b> on charts, (3) <b>pan</b> &amp; (4) <b>zoom</b> a map, (5) <b>scroll</b> &amp; (6) <b>navigate</b> a list</dd></div>
+        <div><dt>Conditions</dt><dd><i class="fa-solid fa-person"></i> <b>standing</b>: Free hands, no movement (the baseline) <br> <i class="fa-solid fa-person-walking"></i> <b>walking</b>: Normal pace, along a continuous circular path <br> <i class="fa-solid fa-person-walking"></i> <b>walking + <i class="fa-solid fa-bag-shopping"></i> carrying bags</b>: Walking while carrying two bags of 1.6 kg each</dd></div>
+        <div><dt>Measures</dt><dd>task completion time, Likert-scale ratings: liking, helpfulness, mental and physical load, and qualitative feedback</dd></div>
+      </dl>
+    </div>
+    </div>
+  </section>
+
+  <section data-acc-item id="design" data-nav-label="Implementation & Design" class="section section--band" aria-labelledby="h-design">
+    <div class="wrap">
+      <h2 id="h-design" class="section__title"><button class="section__toggle" type="button" aria-expanded="true" aria-controls="design-body"><span class="section__num">03</span><span class="section__label">Implementation &amp; Interaction Design</span></button></h2>
+      <div class="section__body acc-panel" id="design-body">
 
       <p class="largeyebrow">The pointer</p>
       <p class="bottomspacing">Watch-Pointer appears as a small, unfilled <span class="ring-icon" aria-hidden="true"></span> red circle (radius 12 px) and is controlled by the wearer's wrist movements,
@@ -224,12 +211,13 @@
         </div>
       </div>
     </div>
+    </div>
   </section>
 
-  <section id="outcome" class="section" aria-labelledby="h-outcome">
+  <section data-acc-item id="outcome" data-nav-label="Outcome" class="section" aria-labelledby="h-outcome">
     <div class="wrap">
-      <p class="section__num">04</p>
-      <h2 id="h-outcome" class="section__title section__title--spaced">Outcome</h2>
+      <h2 id="h-outcome" class="section__title section__title--spaced"><button class="section__toggle" type="button" aria-expanded="true" aria-controls="outcome-body"><span class="section__num">04</span><span class="section__label">Outcome</span></button></h2>
+      <div class="section__body acc-panel" id="outcome-body">
       <div class="stats">
         <div class="stat">
           <p class="stat__title">Item Hover &amp; Selection</p>
@@ -248,7 +236,7 @@
         </div>
       </div>
 
-      <div class="figures" style="margin-top: 20px;">
+      <div class="figures topspacing">
         <figure>
           <div class="ratings-wrap">
             <table class="ratings">
@@ -301,12 +289,13 @@
       <p>--> <b>Hover</b> and <b>zoom</b> interactions are rated least mentally and physically demanding while walking.</p>
       <p>--> Participants described the <b>walking</b> condition as more <b>mentally</b> than physically demanding, since they had to coordinate two tasks (walking and interacting with the smartwatch), while <b>carrying bags</b> made the task more <b>physically</b> demanding.</p>
     </div>
+    </div>
   </section>
 
-  <section id="reflection" class="section section--tight-top" aria-labelledby="h-reflection">
+  <section data-acc-item id="reflection" data-nav-label="Takeaways" class="section section--tight-top" aria-labelledby="h-reflection">
     <div class="wrap">
-      <p class="section__num">05</p>
-      <h2 id="h-reflection" class="section__title">Takeaways</h2>
+      <h2 id="h-reflection" class="section__title"><button class="section__toggle" type="button" aria-expanded="true" aria-controls="reflection-body"><span class="section__num">05</span><span class="section__label">Takeaways</span></button></h2>
+      <div class="section__body acc-panel" id="reflection-body">
       <div>
         <p><b>--></b> Watch-Pointer works well for <b>short interactions</b> (hover and selection) with simple visualizations (charts and maps) and for <b>scrolling</b> through a list on the go, with no second hand and no occluded screen.</p>
         <p><b>--></b> Long, continuous wrist movements</b> (such as panning a map) don't scale to busy-hands situations: the arm tires quickly while carrying weight.</p>
@@ -316,21 +305,22 @@
         <p class="bulletpoint">• <b>Make the pointer seamless.</b> as transparent as possible so it doesn't hide content, and shaped to fit the hovered item. Where items are tightly packed (e.g., line charts), highlight the closest item by changing its color (Fig 5, left) or emphasizing its size (Fig 5, right).</p>
         <p class="bulletpoint">• <b>Cut waiting time:</b> a shorter dwell countdown for list navigation and a faster pointer for long map distances, can reduce interaction time and consequently arm fatigue.</p>
 
-        <div class="hero-gallery" style="margin-top: 10px;">
-          <figure style="background: white;">
-            <img style="height: 260px;" src="../resource/portfolio/wp/new-pointer-design.jpg" alt="seamless pointer">
-            <figcaption style="text-align:justify; color: rgb(94, 94, 94);">Fig 5. Illustrations showing an invisible or highly transparent pointer (represented with a
+        <div class="hero-gallery ideas">
+          <figure>
+            <img class="idea-img" src="../resource/portfolio/wp/new-pointer-design.jpg" alt="seamless pointer">
+            <figcaption>Fig 5. Illustrations showing an invisible or highly transparent pointer (represented with a
               cross cursor to indicate the pointer position on the screen) with the list scroll (top) and line chart (bottom) UIs: the
               pointer highlights the closest item to its position with color (left) and with color and size (right).</figcaption>
           </figure>
 
-          <figure style="background: white;">
-            <img style="height: 260px; max-width: 473px;" src="../resource/portfolio/wp/snap.jpg" alt="snap pointer">
-            <figcaption style="text-align:justify; color: rgb(94, 94, 94);">Fig 6. An example illustrating the pointer snap effect on line chart data points: twisting the wrist toward the right side would snap the pointer to the next closest item on the right side.</figcaption>
+          <figure>
+            <img class="idea-img" src="../resource/portfolio/wp/snap.jpg" alt="snap pointer">
+            <figcaption>Fig 6. An example illustrating the pointer snap effect on line chart data points: twisting the wrist toward the right side would snap the pointer to the next closest item on the right side.</figcaption>
           </figure>
         </div>
 
       </div>
+    </div>
     </div>
   </section>
 
