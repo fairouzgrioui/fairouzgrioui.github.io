@@ -135,7 +135,7 @@ strong.dark { color: var(--text); }
   letter-spacing: -0.01em;
 }
 .hero a { color: #FFFFFF; }
-.hero__sub { display: inline-block; width: 75%; font-size: 20px; color: var(--text-on-ink); }
+.hero__sub { display: inline-block; width: 75%; font-size: 20px; color: var(--text-on-ink); vertical-align: top;}
 
 .facts {
   margin-top: 6px;
@@ -171,7 +171,7 @@ strong.dark { color: var(--text); }
 }
 .hero-gallery img {
   width: 100%;
-  max-width: 260px;
+  /*max-width: 260px;*/
   height: 220px;
   object-fit: contain;
   display: block;
@@ -365,8 +365,8 @@ figcaption{font-size: 13px; color: var(--text-muted); text-align: justify;}
 .usage progress::-webkit-progress-bar { background: var(--chart-track); border-radius: 3px; }
 .usage progress::-webkit-progress-value { background: var(--zone-mod); border-radius: 3px; }
 .usage progress::-moz-progress-bar { background: var(--zone-mod); border-radius: 3px; }
-.usage progress.charts { color: var(--chart-muted); }
-.usage progress.charts::-webkit-progress-value { background: var(--chart-muted); }
+.usage progress.charts { color: #527FA6; }
+.usage progress.charts::-webkit-progress-value { background: #527FA6}
 .usage progress.charts::-moz-progress-bar { background: #527FA6; }
 .usage figcaption { margin: 0px; font-size: 14px; color: var(--text-muted); }
 
@@ -607,7 +607,7 @@ figcaption{font-size: 13px; color: var(--text-muted); text-align: justify;}
 @media (max-width: 760px) {
   :root { --gutter: 20px; }
   .hero__logo { display: block; width: 90px; margin-bottom: 12px; }
-  .hero__sub { width: 100%; font-size: 18px; }
+  .hero__sub { width: 100%; font-size: 18px; vertical-align: top;}
   .section__title { font-size: 28px; }
   .lede { font-size: 17px; }
   .research-split,
@@ -759,7 +759,7 @@ strong.dark { color: var(--text); }
   letter-spacing: -0.01em;
 }
 .hero a { color: #FFFFFF; }
-.hero__sub { display: inline-block; width: 75%; font-size: 20px; color: var(--text-on-ink); }
+.hero__sub { display: inline-block; width: 75%; font-size: 20px; color: var(--text-on-ink); vertical-align: top;}
 
 .facts {
   margin-top: 6px;
@@ -795,7 +795,7 @@ strong.dark { color: var(--text); }
 }
 .hero-gallery img {
   width: 100%;
-  max-width: 260px;
+  /*max-width: 260px;*/
   height: 220px;
   object-fit: contain;
   display: block;
@@ -977,8 +977,8 @@ figcaption{font-size: 13px; color: var(--text-muted); text-align: justify;}
 .usage progress::-webkit-progress-bar { background: var(--chart-track); border-radius: 3px; }
 .usage progress::-webkit-progress-value { background: var(--zone-mod); border-radius: 3px; }
 .usage progress::-moz-progress-bar { background: var(--zone-mod); border-radius: 3px; }
-.usage progress.charts { color: var(--chart-muted); }
-.usage progress.charts::-webkit-progress-value { background: var(--chart-muted); }
+.usage progress.charts { color: #527FA6 }
+.usage progress.charts::-webkit-progress-value { background: #527FA6}
 .usage progress.charts::-moz-progress-bar { background: #527FA6; }
 .usage figcaption { margin: 0px; font-size: 14px; color: var(--text-muted); }
 
@@ -1222,7 +1222,7 @@ figcaption{font-size: 13px; color: var(--text-muted); text-align: justify;}
 @media (max-width: 760px) {
   :root { --gutter: 20px; }
   .hero__logo { display: block; width: 90px; margin-bottom: 12px; }
-  .hero__sub { width: 100%; font-size: 18px; }
+  .hero__sub { width: 100%; font-size: 18px; vertical-align: top;}
   .section__title { font-size: 28px; }
   .lede { font-size: 17px; }
   .research-split,
