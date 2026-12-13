@@ -11,25 +11,29 @@
   <link rel="stylesheet" href="css/style_index.css">
   <script>document.documentElement.classList.add('js');</script>
   <script src="js/accordion.js" defer></script>
+  <script src="js/toc-rail.js" defer></script>
 </head>
 <body>
 
 <div class="page-wrap">
 
-  <aside class="sidebar">
+  <aside id="side-info" class="sidebar">
     <div class="avatar"><img src="resource/photo.jpg" alt="Fairouz Grioui"></div>
-    <p class="sidebar__name">Fairouz Grioui</p>
-    <p class="sidebar__role">PhD Researcher - <br>Data Visualization &amp; HCI</p>
-    <p class="sidebar__inst"><a href="https://www.vis.uni-stuttgart.de/team/Grioui/">University of Stuttgart</a></p>
-
+    <div class="info">
+      <p class="sidebar__name">Fairouz Grioui</p>
+      <p class="sidebar__role">PhD Researcher in Data Visualization &amp; Human-Computer Interaction (HCI)</p>
+      <p class="sidebar__inst"><a href="https://www.vis.uni-stuttgart.de/team/Grioui/">@University of Stuttgart</a></p>
+    </div>
     <nav aria-label="Main">
-      <a href="index.html#about" class="active">About</a>
-      <a href="index.html#projects">Projects</a>
-      <a href="index.html#publications">Publications</a>
-      <a href="index.html#experience">Work Experience</a>
+      <a href="index.html#about" class="active"><i class="fa-solid fa-user"></i> About</a>
+      <a href="index.html#projects"><i class="fa-regular fa-object-group"></i> Projects</a>
+      <a href="index.html#publications"><i class="fa-solid fa-microscope"></i> Publications</a>
+      <a class="label-long" href="index.html#experience"><i class="fa-solid fa-code"></i> Work Experience</a>
+      <a class="label-short" href="index.html#experience" aria-hidden="true">Experience</a>
     </nav>
 
     <div class="contacts">
+      <p>Contact</p>
       <a href="mailto:grioui.fairouz@gmail.com">
         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
         grioui.fairouz@gmail.com
@@ -47,34 +51,54 @@
 
   <main>
 
-    <section id="about" class="intro">
+    <section id="about" class="intro" aria-labelledby="aboutme">
 
       <h2>About me</h2>
 
       <div class="tags">
-        <a class="tag tag--highlight" href="#projects"><i class="fa-regular fa-object-group"></i> UX Designer</a>
-        <a class="tag tag--highlight" href="#publications"><i class="fa-solid fa-microscope"></i> Researcher</a>
-        <a class="tag tag--highlight" href="#experience"><i class="fa-solid fa-code"></i> Software Developer</a>
+        <a class="tag tag--highlight label-long" href="#projects"><i class="fa-regular fa-object-group"></i>UX Designer</a>
+        <a class="tag tag--highlight label-short" href="#projects"><i class="fa-regular fa-object-group"></i>UX Designer</a>
+        <a class="tag tag--highlight label-long" href="#publications"><i class="fa-solid fa-microscope"></i>Researcher</a>
+        <a class="tag tag--highlight label-short" href="#publications"><i class="fa-solid fa-microscope"></i>PhD</a>
+        <a class="tag tag--highlight label-long" href="#experience"><i class="fa-solid fa-code"></i>Software Developer</a>
+        <a class="tag tag--highlight label-short" href="#experience"><i class="fa-solid fa-code"></i>Developer</a>
       </div>
 
       <p class="lede">I am a PhD researcher in data visualization and Human–Computer Interaction (HCI) at the University of Stuttgart. 
         I apply research methods to build user-centered digital experiences that put people at the heart of the process: understanding their needs and usage challenges, designing tools that are clear, intuitive and enjoyable to use, then evaluating them in-situ to measure their real impact.</p>
-      <p>My research applies this approach to wearable devices, mainly smartwatches. I design small-scale visualizations and interaction techniques for mobile contexts, and study how people read and interact with health and fitness data in everyday situations, especially while in motion: <a href="#SWMoves-pub">walking / jogging</a>, <a href="uc/uc-wrist-rehab.html">performing wrist rehabilitation exercises</a>, or even <a href="#SAS-pub">doing grocery shopping in a supermarket</a>. Before my PhD, I completed a Master's degree in HCI at Université Paris-Saclay.</p>
+      
+      <details class="read-more">
+        <summary>Read more</summary>
+        <div class="read-more__body">
+          <p class="lede">My research applies this approach to wearable devices, mainly smartwatches. I design small-scale visualizations and interaction techniques for mobile contexts, and study how people read and interact with health and fitness data in everyday situations, especially while in motion: <a href="#SWMoves-pub">walking / jogging</a>, <a href="uc/uc-wrist-rehab.html">performing wrist rehabilitation exercises</a>, or even <a href="#SAS-pub">doing grocery shopping in a supermarket</a>. Before my PhD, I completed a Master's degree in HCI at Université Paris-Saclay.</p>
+          <button type="button" class="read-less">Read less</button>
+        </div>     
+      </details>
 
       <dl class="facts">
-        <div><dt>Focus</dt><dd>#smartwatches, #micro-visualization, #health-data #mobile-interaction</dd></div>
-        <div><dt>Methods</dt><dd>#lab-studies, #surveys, #prototyping, #design-workshops</dd></div>
-        <div><dt>Platforms</dt><dd>#wearOS, #android, <br>#unity3d, #Figma, #AR, #VR</dd></div>
+        <div><dt>Focus</dt><dd>#user-research, #data-visualization, #interaction-design, #wearables&amp;mobile</dd></div>
+        <div><dt>Methods</dt><dd>#prototyping, #usability-testing, #user-studies, #surveys, #worshops</dd></div>
+        <div><dt>Tools</dt><dd>#Figma, #HTML/CSS/JS, #Android/WearOS, #Unity3D, #AR/VR, #Python</dd></div>
       </dl>
     </section>
 
-    <section id="projects">
+    <section id="projects" aria-labelledby="projects">
       <div class="section-head">
-        <p class="section__num">01</p>
-        <h2 class="section__title">Research &amp; Design Projects</h2>
+        <p class="section__num"></p>
+        <h2 class="section__title"><i class="fa-regular fa-object-group"></i> UX Research &amp; Design Projects</h2>
       </div>
 
       <div class="projects">
+        <a class="project" href="uc/uc-wrist-rehab.html">
+          <img src="resource/portfolio/wrist-rehab/preview.png" alt="Smartwatch showing wrist range-of-motion charts" loading="lazy">
+          <div class="project__body">
+            <p class="eyebrow">Digital health - EuroVis 2024, SUI 2026</p>
+            <p class="project__title">Guiding Wrist Rehabilitation with a Smartwatch (and Beyond)</p>
+            <p class="project__desc">A smartwatch can track and display real-time feedback for ROM exercises. However, when the screen turns away, where should the feedback go?</p>
+            <span class="project__more">Read case study &rarr;</span>
+          </div>
+        </a>
+
         <a class="project" href="uc/uc-watch-pointer.html">
           <img src="resource/portfolio/wp/wp_logo.png" alt="Smartwatch with an on-screen pointer controlled by the wrist" loading="lazy">
           <div class="project__body">
@@ -85,21 +109,11 @@
           </div>
         </a>
 
-        <a class="project" href="uc/uc-wrist-rehab.html">
-          <img src="resource/portfolio/wrist-rehab/preview.png" alt="Smartwatch showing wrist range-of-motion charts" loading="lazy">
-          <div class="project__body">
-            <p class="eyebrow">Digital health - EuroVis 2024, SUI 2026</p>
-            <p class="project__title">Guiding Wrist Rehabilitation with a Smartwatch</p>
-            <p class="project__desc">A smartwatch can track and display real-time feedback for ROM exercises. However, when the screen turns away, where should the feedback go?</p>
-            <span class="project__more">Read case study &rarr;</span>
-          </div>
-        </a>
-
         <a class="project" href="uc/uc-hr-visualization.html">
           <img src="resource/portfolio/hrz/preview.jpg" alt="Three heart rate visualizations on a smartwatch" loading="lazy">
           <div class="project__body">
             <p class="eyebrow">Wearable visualization - VRST 2021, IVAPP 2023</p>
-            <p class="project__title">Designing Heart Rate Visualizations for Smartwatches</p>
+            <p class="project__title">Designing Glanceable Heart Rate Visualizations for Smartwatches</p>
             <p class="project__desc">Chart-based and inter-located visualizations to support fitness activity monitoring and decision-making on the go.</p>
             <span class="project__more">Read case study &rarr;</span>
           </div>
@@ -111,10 +125,10 @@
       </a>
     </section>
 
-    <section id="publications">
+    <section id="publications" aria-labelledby="publications">
       <div class="section-head">
-        <p class="section__num">02</p>
-        <h2 class="section__title">Recent Publications</h2>
+        <p class="section__num"></p>
+        <h2 class="section__title"><i class="fa-solid fa-microscope"></i> Recent Publications</h2>
       </div>
 
       <ol class="timeline">
@@ -169,10 +183,10 @@
       </a>
     </section>
 
-    <section id="experience">
+    <section id="experience" aria-labelledby="experience">
       <div class="section-head">
-        <p class="section__num">03</p>
-        <h2 class="section__title">Work Experience</h2>
+        <p class="section__num"></p>
+        <h2 class="section__title"><i class="fa-solid fa-code"></i> Work Experience</h2>
       </div>
 
       <ol class="timeline" data-accordion>
@@ -239,10 +253,36 @@
     </section>
 
     <footer class="page-foot">
-      <a href="#about">Back to top &uarr;</a>
+      <div class="totop">
+        <a href="#about">Back to top &uarr;</a>
+      </div>
+      <div id="contact" class="contacts-footer" aria-labelledby="contact">
+        <p style="padding-bottom: 5px;">Contact</p>
+        <a href="mailto:grioui.fairouz@gmail.com">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+          grioui.fairouz@gmail.com
+        </a>
+        <a href="https://scholar.google.com/citations?hl=en&user=1hOQxBIAAAAJ" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-6 10 6-10 6z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></svg>
+          Google Scholar
+        </a>
+        <a href="https://www.linkedin.com/in/fairouzgrioui " target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+      </div>
     </footer>
 
   </main>
+
+  <nav class="toc-rail" aria-label="On this page">
+    <a href="#about"><i class="fa-solid fa-user"></i></a>
+    <a href="#projects"><i class="fa-regular fa-object-group"></i></a>
+    <a href="#publications"><i class="fa-solid fa-microscope"></i> </a>
+    <a href="#experience"><i class="fa-solid fa-code"></i></a>
+    <a href="#contact"><i class="fa-regular fa-envelope"></i></a>
+  </nav>
+
 </div>
 
 <script>
@@ -254,6 +294,17 @@
       el.style.animation = 'none';
       el.offsetHeight;
       el.style.animation = '';
+    });
+  });
+
+  // "Read less" closes its <details> and returns focus to the start of the text
+  document.querySelectorAll('.read-more .read-less').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const details = btn.closest('details');
+      details.open = false;
+      const summary = details.querySelector('summary');
+      summary.focus();
+      summary.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     });
   });
 </script>
